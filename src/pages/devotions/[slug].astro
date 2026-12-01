@@ -10,15 +10,15 @@ export async function getStaticPaths() {
 const { devotion } = Astro.props;
 const { Content } = await render(devotion);
 const formatDate = (date: Date) => date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-const shareUrl = new URL(Astro.url.pathname, import.meta.env.PUBLIC_SITE_URL ?? Astro.url.origin).href;
+const previewImage = devotion.data.thumbnail.replace(/\.svg$/i, '.png');
 ---
 
-<BaseLayout title={devotion.data.title} description={devotion.data.description} image={devotion.data.thumbnail} imageAlt={devotion.data.alt} showBack>
+<BaseLayout title={devotion.data.title} description={devotion.data.description} image={previewImage} imageAlt={devotion.data.alt} showBack>
 	<article class="devotion">
 		<header class="devotion-header"><p class="eyebrow">{formatDate(devotion.data.date)} · {devotion.data.reading}</p><h1>{devotion.data.title}</h1><p class="lede">{devotion.data.description}</p></header>
 		<img class="cover" src={devotion.data.thumbnail} alt={devotion.data.alt} />
 		<div class="prose"><Content /></div>
-		<div class="share-area"><button class="share-button" type="button" data-share-button data-url={shareUrl} data-title={devotion.data.title} data-text={devotion.data.description}><span aria-hidden="true">↗</span> <span data-share-label>Share devotion</span></button><p class="share-status" data-share-status aria-live="polite"></p></div>
+		<div class="share-area"><button class="share-button" type="button" data-share-button data-title={devotion.data.title} data-text={devotion.data.description}><span aria-hidden="true">↗</span> <span data-share-label>Share devotion</span></button><p class="share-status" data-share-status aria-live="polite"></p></div>
 	</article>
 </BaseLayout>
 
