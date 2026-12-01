@@ -1,0 +1,17 @@
+import { glob } from 'astro/loaders';
+import { defineCollection, z } from 'astro:content';
+
+const devotions = defineCollection({
+	loader: glob({ pattern: '**/*.md', base: './src/content/devotions' }),
+	schema: z.object({
+		title: z.string(),
+		description: z.string(),
+		date: z.coerce.date(),
+		reading: z.string(),
+		thumbnail: z.string(),
+		alt: z.string(),
+		featured: z.boolean().default(false),
+	}),
+});
+
+export const collections = { devotions };
