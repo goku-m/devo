@@ -18,7 +18,7 @@ const previewImage = devotion.data.thumbnail.replace(/\.svg$/i, '.png');
 		<header class="devotion-header"><p class="eyebrow">{formatDate(devotion.data.date)} · {devotion.data.reading}</p><h1>{devotion.data.title}</h1><p class="lede">{devotion.data.description}</p></header>
 		<img class="cover" src={devotion.data.thumbnail} alt={devotion.data.alt} />
 		<div class="prose"><Content /></div>
-		<div class="share-area"><button class="share-button" type="button" data-share-button data-title={devotion.data.title} data-text={devotion.data.description}><span aria-hidden="true">↗</span> <span data-share-label>Share devotion</span></button><p class="share-status" data-share-status aria-live="polite"></p></div>
+		<div class="share-area"><button class="share-button" type="button" data-share-button><span aria-hidden="true">↗</span> <span data-share-label>Share devotion</span></button><p class="share-status" data-share-status aria-live="polite"></p></div>
 	</article>
 </BaseLayout>
 
@@ -29,8 +29,8 @@ const previewImage = devotion.data.thumbnail.replace(/\.svg$/i, '.png');
 
 	shareButton?.addEventListener('click', async () => {
 		if (!(shareButton instanceof HTMLButtonElement)) return;
-		const { title, text } = shareButton.dataset;
-		const url = window.location.href;
+		const pathname = window.location.pathname.replace(/\/?$/, '/');
+		const url = new URL(pathname, window.location.origin).href;
 		const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 		const canNativeShare = isMobile && typeof navigator.share === 'function';
 		const nativeShareUnavailable = isMobile && !canNativeShare;
@@ -38,7 +38,7 @@ const previewImage = devotion.data.thumbnail.replace(/\.svg$/i, '.png');
 
 		try {
 			if (canNativeShare) {
-				await navigator.share({ title, text, url });
+				await navigator.share({ url });
 				if (shareLabel) shareLabel.textContent = 'Shared';
 			} else if (navigator.clipboard?.writeText && url) {
 				await navigator.clipboard.writeText(url);
