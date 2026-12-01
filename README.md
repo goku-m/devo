@@ -20,7 +20,7 @@ featured: false
 Write the devotion here in Markdown.
 ```
 
-Add the matching SVG thumbnail to `public/images/devotions` and a PNG copy with the same name (1200 × 800 pixels) for social link previews. Set `featured: true` to make an entry the large featured devotion on the home page.
+Add the matching SVG thumbnail to `public/images/devotions` and a 1200 × 630 JPEG named `<slug>-share.jpg` for social link previews. Set `featured: true` to make an entry the large featured devotion on the home page.
 
 ## Commands
 

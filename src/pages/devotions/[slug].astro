@@ -10,7 +10,7 @@ export async function getStaticPaths() {
 const { devotion } = Astro.props;
 const { Content } = await render(devotion);
 const formatDate = (date: Date) => date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-const previewImage = devotion.data.thumbnail.replace(/\.svg$/i, '.png');
+const previewImage = devotion.data.thumbnail.replace(/\.svg$/i, '-share.jpg');
 ---
 
 <BaseLayout title={devotion.data.title} description={devotion.data.description} image={previewImage} imageAlt={devotion.data.alt} showBack>
