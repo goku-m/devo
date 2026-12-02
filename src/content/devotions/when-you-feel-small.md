@@ -1,7 +1,7 @@
 ---
 title: When You Feel Small
 description: God can use a willing heart, even when your resources feel limited.
-date: 2026-11-26
+date: 2026-12-01
 reading: 1 Samuel 16:7
 thumbnail: /images/devotions/when-you-feel-small.svg
 alt: A small wildflower growing beneath a wide sky

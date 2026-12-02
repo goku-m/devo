@@ -1,7 +1,7 @@
 ---
 title: Made for This Moment
 description: You do not need tomorrow's strength for today's assignment.
-date: 2026-11-28
+date: 2026-12-03
 reading: Esther 4:14
 thumbnail: /images/devotions/made-for-this-moment.svg
 alt: A mountain path beneath a bright sky

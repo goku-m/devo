@@ -1,7 +1,7 @@
 ---
 title: The Gift of Rest
 description: Rest is not wasted time; it is a quiet way to trust God with the work.
-date: 2026-11-29
+date: 2026-12-04
 reading: Matthew 11:28
 thumbnail: /images/devotions/the-gift-of-rest.svg
 alt: A quiet chair beside a sunlit window

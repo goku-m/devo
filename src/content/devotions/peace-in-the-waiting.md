@@ -1,7 +1,7 @@
 ---
 title: Peace in the Waiting
 description: When the answer has not arrived yet, God is still present and faithful.
-date: 2026-12-01
+date: 2026-12-06
 reading: Psalm 27:14
 thumbnail: /images/devotions/peace-in-the-waiting.svg
 alt: A sunrise over calm water

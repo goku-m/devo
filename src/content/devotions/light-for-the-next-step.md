@@ -1,7 +1,7 @@
 ---
 title: Light for the Next Step
 description: You may not see the whole road, but God is faithful with the step before you.
-date: 2026-11-30
+date: 2026-12-05
 reading: Psalm 119:105
 thumbnail: /images/devotions/light-for-the-next-step.svg
 alt: A lantern lighting a woodland path at dusk

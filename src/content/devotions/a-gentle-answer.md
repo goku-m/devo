@@ -1,7 +1,7 @@
 ---
-title: A Gentle Answer
+title: Holy Spirit; The One Who Helps
 description: Kindness can turn a tense moment into an open door for grace.
-date: 2026-11-27
+date: 2026-12-02
 reading: Proverbs 15:1
 thumbnail: /images/devotions/a-gentle-answer.svg
 alt: Warm light through a quiet window

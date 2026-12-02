@@ -1,0 +1,153 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { CALENDAR_MONTHS, CALENDAR_YEAR } from '../lib/calendar';
+
+interface Props { devotions: CollectionEntry<'devotions'>[]; }
+const devotionData = Astro.props.devotions.map((devotion) => ({
+	date: devotion.data.date.toISOString().slice(0, 10),
+	title: devotion.data.title,
+	description: devotion.data.description,
+	thumbnail: devotion.data.thumbnail,
+	alt: devotion.data.alt,
+	id: devotion.id,
+}));
+---
+
+<script define:vars={{ devotionData, calendarYear: CALENDAR_YEAR, calendarMonths: CALENDAR_MONTHS }}>
+	let todayKey = '';
+	const availableMonths = calendarMonths;
+	let displayedMonth = '';
+	let midnightTimer;
+	const calendar = document.querySelector('[data-calendar]');
+	const weeksContainer = document.querySelector('[data-calendar-weeks]');
+	const heading = document.querySelector('[data-calendar-heading]');
+	const modal = document.querySelector('[data-month-modal]');
+	const updateMonthSteps = (monthKey) => {
+		const index = availableMonths.indexOf(monthKey);
+		document.querySelectorAll('[data-month-step]').forEach((button) => {
+			const step = Number(button.dataset.monthStep);
+			button.disabled = index < 0 || index + step < 0 || index + step >= availableMonths.length;
+		});
+	};
+	const updateMonthOptions = () => {
+		const options = document.querySelector('.month-options');
+		if (!options) return;
+		options.replaceChildren(...availableMonths.map((key) => {
+			const [year, month] = key.split('-').map(Number);
+			const button = document.createElement('button');
+			button.type = 'button';
+			button.className = 'month-option';
+			button.dataset.monthOption = key;
+			button.textContent = new Date(Date.UTC(year, month - 1, 1)).toLocaleDateString('en-US', { month: 'long', ...(year !== calendarYear ? { year: 'numeric' } : {}), timeZone: 'UTC' });
+			return button;
+		}));
+	};
+	const closeDetails = () => {
+		document.querySelectorAll('[data-week-detail]').forEach((detail) => { detail.hidden = true; });
+		document.querySelectorAll('[data-week-detail]').forEach((detail) => detail.classList.remove('past'));
+		document.querySelectorAll('[data-day-button]').forEach((button) => button.classList.remove('is-open'));
+	};
+	const bindDayButtons = () => document.querySelectorAll('[data-day-button]').forEach((button) => {
+		button.addEventListener('click', () => {
+			const week = button.closest('[data-week]');
+			const detail = week?.querySelector('[data-week-detail]');
+			const title = detail?.querySelector('[data-detail-title]');
+			const description = detail?.querySelector('[data-detail-description]');
+			const link = detail?.querySelector('[data-detail-link]');
+			const thumbnail = detail?.querySelector('[data-detail-thumbnail]');
+			if (!detail || !title || !description || !link || !thumbnail) return;
+			const isOpen = !detail.hidden && detail.dataset.activeKey === button.dataset.key;
+			closeDetails();
+			if (isOpen) return;
+			title.textContent = button.dataset.title ?? '';
+			description.textContent = button.dataset.description ?? '';
+			thumbnail.setAttribute('src', button.dataset.thumbnail ?? '');
+			thumbnail.setAttribute('alt', button.dataset.thumbnailAlt ?? '');
+			link.setAttribute('href', button.dataset.url ?? '#');
+			detail.dataset.activeKey = button.dataset.key ?? '';
+			detail.classList.toggle('past', !button.classList.contains('today'));
+			button.classList.add('is-open');
+			detail.hidden = false;
+		});
+	});
+	const renderMonth = (monthKey) => {
+		displayedMonth = monthKey;
+		const [selectedYear, selectedMonth] = monthKey.split('-').map(Number);
+		const firstDay = new Date(Date.UTC(selectedYear, selectedMonth - 1, 1)).getUTCDay();
+		const daysInMonth = new Date(Date.UTC(selectedYear, selectedMonth, 0)).getUTCDate();
+		const monthDate = new Date(Date.UTC(selectedYear, selectedMonth - 1, 1));
+		const monthName = monthDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+		const devotionByDate = new Map(devotionData.map((devotion) => [devotion.date, devotion]));
+		const cells = [...Array.from({ length: firstDay }, () => null), ...Array.from({ length: daysInMonth }, (_, index) => { const day = index + 1; const key = `${selectedYear}-${String(selectedMonth).padStart(2, '0')}-${String(day).padStart(2, '0')}`; return { day, key, devotion: devotionByDate.get(key) }; })];
+		const weeks = Array.from({ length: Math.ceil(cells.length / 7) }, (_, index) => cells.slice(index * 7, index * 7 + 7));
+		if (heading) heading.textContent = monthName;
+		updateMonthSteps(monthKey);
+		updateMonthOptions();
+		calendar?.setAttribute('aria-label', `${monthName} devotion calendar`);
+		if (!weeksContainer) return;
+		weeksContainer.innerHTML = '';
+		weeks.forEach((week) => {
+			const weekElement = document.createElement('div'); weekElement.className = 'week'; weekElement.dataset.week = '';
+			const row = document.createElement('div'); row.className = 'day-row';
+			week.forEach((entry) => {
+				if (!entry) { const blank = document.createElement('span'); blank.className = 'blank'; blank.setAttribute('aria-hidden', 'true'); row.append(blank); return; }
+				const active = entry.devotion && entry.key <= todayKey;
+				const day = document.createElement(active ? 'button' : 'span'); day.className = 'day';
+				if (entry.key === todayKey) { day.classList.add('today'); if (active) day.classList.add('is-open'); }
+				if (entry.devotion && !active) day.classList.add('future');
+				if (entry.devotion && active) { day.classList.add('has-devotion'); day.type = 'button'; day.dataset.dayButton = ''; day.dataset.key = entry.key; day.dataset.title = entry.devotion.title; day.dataset.description = entry.devotion.description; day.dataset.thumbnail = entry.devotion.thumbnail; day.dataset.thumbnailAlt = entry.devotion.alt; day.dataset.url = `/devotions/${entry.devotion.id}`; day.setAttribute('aria-label', `${monthName} ${entry.day}: ${entry.devotion.title}`); }
+				else if (entry.devotion) day.setAttribute('aria-label', `${monthName} ${entry.day}: Not yet available`);
+				const number = document.createElement('span'); number.textContent = String(entry.day); day.append(number); row.append(day);
+			});
+			weekElement.append(row);
+			const current = week.find((entry) => entry?.key === todayKey && entry.devotion);
+			const detail = document.createElement('div'); detail.className = 'week-detail'; detail.dataset.weekDetail = ''; detail.hidden = !current; detail.dataset.activeKey = current?.key ?? '';
+			const thumbnail = document.createElement('img'); thumbnail.className = 'week-detail-thumbnail'; thumbnail.dataset.detailThumbnail = ''; thumbnail.src = current?.devotion.thumbnail ?? ''; thumbnail.alt = current?.devotion.alt ?? '';
+			const copy = document.createElement('div'); copy.className = 'week-detail-copy';
+			const title = document.createElement('strong'); title.dataset.detailTitle = ''; title.textContent = current?.devotion.title ?? '';
+			const description = document.createElement('p'); description.dataset.detailDescription = ''; description.textContent = current?.devotion.description ?? '';
+			const link = document.createElement('a'); link.dataset.detailLink = ''; link.href = current ? `/devotions/${current.devotion.id}` : '#'; link.textContent = 'Read more'; copy.append(title, description, link); detail.append(thumbnail, copy); weekElement.append(detail); weeksContainer.append(weekElement);
+		});
+		bindDayButtons();
+	};
+	const openModal = () => { if (modal) { modal.hidden = false; document.body.classList.add('modal-open'); } };
+	const closeModal = () => { if (modal) { modal.hidden = true; document.body.classList.remove('modal-open'); } };
+	document.querySelector('[data-calendar-trigger]')?.addEventListener('click', openModal);
+	document.querySelectorAll('[data-month-step]').forEach((button) => button.addEventListener('click', () => {
+		const currentMonth = displayedMonth;
+		const index = availableMonths.indexOf(currentMonth);
+		const nextMonth = availableMonths[index + Number(button.dataset.monthStep)];
+		if (index < 0 || !nextMonth) return;
+		const url = new URL(window.location.href); url.searchParams.set('month', nextMonth); window.location.assign(url.toString());
+	}));
+	document.querySelectorAll('[data-month-close]').forEach((element) => element.addEventListener('click', closeModal));
+	document.querySelector('.month-options')?.addEventListener('click', (event) => {
+		const option = event.target instanceof Element ? event.target.closest('[data-month-option]') : null;
+		const monthKey = option?.dataset.monthOption;
+		if (!monthKey || option.disabled) return;
+		const url = new URL(window.location.href); url.searchParams.set('month', monthKey); window.location.assign(url.toString());
+	});
+	const refreshDate = () => {
+		const now = new Date();
+		const currentDay = now.toISOString().slice(0, 10);
+		if (currentDay !== todayKey) {
+			todayKey = currentDay;
+			// Follow today within the configured testing and launch calendar range.
+			const month = todayKey.slice(0, 7);
+			const firstMonth = availableMonths[0];
+			const lastMonth = availableMonths[availableMonths.length - 1];
+			const currentMonth = month < firstMonth ? firstMonth : month > lastMonth ? lastMonth : month;
+			const requestedMonth = new URLSearchParams(window.location.search).get('month');
+			renderMonth(availableMonths.includes(requestedMonth) ? requestedMonth : currentMonth);
+		}
+		window.clearTimeout(midnightTimer);
+		const nextMidnight = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
+		midnightTimer = window.setTimeout(refreshDate, nextMidnight - now.getTime() + 50);
+	};
+	refreshDate();
+	// Background tabs and restored pages may have missed their midnight timer.
+	window.addEventListener('focus', refreshDate);
+	window.addEventListener('pageshow', refreshDate);
+	document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshDate(); });
+	window.addEventListener('pagehide', () => window.clearTimeout(midnightTimer));
+</script>

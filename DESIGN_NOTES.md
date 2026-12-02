@@ -3,8 +3,8 @@
 ## Original design (current)
 
 The original presentation has been restored in `src/layouts/BaseLayout.astro`,
-`src/pages/index.astro`, `src/pages/devotions/[slug].astro`, and
-`src/pages/calendar.astro`. Devotion content, routes, calendar interactions,
+`src/pages/index.astro`, and `src/pages/devotions/[slug].astro`.
+The separate `/calendar/` page now redirects to the homepage. Devotion content, calendar interactions,
 and sharing behavior were not changed by the design trials.
 
 - Background: warm ivory `#f7f5ef`; paper surfaces: `#fffdf8`.
