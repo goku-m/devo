@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { CALENDAR_MONTHS, CALENDAR_YEAR } from '../lib/calendar';
+import { CALENDAR_MONTHS } from '../lib/calendar';
 
 interface Props { devotions: CollectionEntry<'devotions'>[]; }
 const devotionData = Astro.props.devotions.map((devotion) => ({
@@ -13,7 +13,7 @@ const devotionData = Astro.props.devotions.map((devotion) => ({
 }));
 ---
 
-<script define:vars={{ devotionData, calendarYear: CALENDAR_YEAR, calendarMonths: CALENDAR_MONTHS }}>
+<script define:vars={{ devotionData, calendarMonths: CALENDAR_MONTHS }}>
 	let todayKey = '';
 	const availableMonths = calendarMonths;
 	let displayedMonth = '';
@@ -21,7 +21,6 @@ const devotionData = Astro.props.devotions.map((devotion) => ({
 	const calendar = document.querySelector('[data-calendar]');
 	const weeksContainer = document.querySelector('[data-calendar-weeks]');
 	const heading = document.querySelector('[data-calendar-heading]');
-	const modal = document.querySelector('[data-month-modal]');
 	const main = document.querySelector('body.homepage main');
 	let layoutFrame;
 	const fitCalendar = () => {
@@ -79,19 +78,6 @@ const devotionData = Astro.props.devotions.map((devotion) => ({
 			button.disabled = index < 0 || index + step < 0 || index + step >= availableMonths.length;
 		});
 	};
-	const updateMonthOptions = () => {
-		const options = document.querySelector('.month-options');
-		if (!options) return;
-		options.replaceChildren(...availableMonths.map((key) => {
-			const [year, month] = key.split('-').map(Number);
-			const button = document.createElement('button');
-			button.type = 'button';
-			button.className = 'month-option';
-			button.dataset.monthOption = key;
-			button.textContent = new Date(Date.UTC(year, month - 1, 1)).toLocaleDateString('en-US', { month: 'long', ...(year !== calendarYear ? { year: 'numeric' } : {}), timeZone: 'UTC' });
-			return button;
-		}));
-	};
 	const closeDetails = () => {
 		document.querySelectorAll('[data-week-detail]').forEach((detail) => { detail.hidden = true; });
 		document.querySelectorAll('[data-week-detail]').forEach((detail) => detail.classList.remove('past'));
@@ -133,7 +119,6 @@ const devotionData = Astro.props.devotions.map((devotion) => ({
 		const weeks = Array.from({ length: Math.ceil(cells.length / 7) }, (_, index) => cells.slice(index * 7, index * 7 + 7));
 		if (heading) heading.textContent = monthName;
 		updateMonthSteps(monthKey);
-		updateMonthOptions();
 		calendar?.setAttribute('aria-label', `${monthName} devotion calendar`);
 		if (!weeksContainer) return;
 		weeksContainer.innerHTML = '';
@@ -162,9 +147,6 @@ const devotionData = Astro.props.devotions.map((devotion) => ({
 		bindDayButtons();
 		updateCalendarLayout();
 	};
-	const openModal = () => { if (modal) { modal.hidden = false; document.body.classList.add('modal-open'); } };
-	const closeModal = () => { if (modal) { modal.hidden = true; document.body.classList.remove('modal-open'); } };
-	document.querySelector('[data-calendar-trigger]')?.addEventListener('click', openModal);
 	document.querySelectorAll('[data-month-step]').forEach((button) => button.addEventListener('click', () => {
 		const currentMonth = displayedMonth;
 		const index = availableMonths.indexOf(currentMonth);
@@ -172,13 +154,6 @@ const devotionData = Astro.props.devotions.map((devotion) => ({
 		if (index < 0 || !nextMonth) return;
 		const url = new URL(window.location.href); url.searchParams.set('month', nextMonth); window.location.assign(url.toString());
 	}));
-	document.querySelectorAll('[data-month-close]').forEach((element) => element.addEventListener('click', closeModal));
-	document.querySelector('.month-options')?.addEventListener('click', (event) => {
-		const option = event.target instanceof Element ? event.target.closest('[data-month-option]') : null;
-		const monthKey = option?.dataset.monthOption;
-		if (!monthKey || option.disabled) return;
-		const url = new URL(window.location.href); url.searchParams.set('month', monthKey); window.location.assign(url.toString());
-	});
 	const refreshDate = () => {
 		const now = new Date();
 		const currentDay = now.toISOString().slice(0, 10);

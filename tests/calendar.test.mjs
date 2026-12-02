@@ -55,9 +55,11 @@ const checks = `
 	const today = () => document.querySelector('.day.today')?.textContent;
 	const openDetail = () => document.querySelector('[data-week-detail]:not([hidden])');
 	const day = (number) => [...document.querySelectorAll('.day')].find((cell) => cell.textContent === String(number));
-	const options = [...document.querySelectorAll('[data-month-option]')];
-	check(options.length === 13 && options[0].dataset.monthOption === '2026-12' && options.slice(1).every((option) => option.dataset.monthOption.startsWith('2027-')) && options.every((option) => !option.disabled), 'December 2026 and all twelve 2027 months must be available');
-	check(!document.querySelector('[data-month-option="2026-11"]'), 'November 2026 must not be available');
+	check(months.length === 13 && months[0] === '2026-12' && months.slice(1).every((month) => month.startsWith('2027-')), 'December 2026 and all twelve 2027 months must be available');
+	check(!months.includes('2026-11'), 'November 2026 must not be available');
+	check(document.querySelector('[data-calendar-heading]').tagName === 'H2', 'Month heading should be plain text');
+	document.querySelector('[data-calendar-heading]').click();
+	check(!document.querySelector('[data-month-modal], [data-calendar-trigger], [role="dialog"]'), 'Month picker must be removed');
 	if (scenario === 'december') {
 		check(heading() === 'December 2026' && today() === '2', 'Testing month did not open by default');
 		check(day(1).dataset.key === '2026-12-01' && day(2).dataset.key === '2026-12-02', 'First two December devotions are missing');
@@ -88,7 +90,7 @@ const checks = `
 		testClock.set('2028-01-01T00:00:01Z');
 		window.dispatchEvent(new Event('focus'));
 		check(heading() === 'January 2027', 'Day refresh replaced requested archive month');
-		check(!document.querySelector('[data-month-option="2028-01"]'), 'Calendar escaped the launch year');
+		check(!months.includes('2028-01'), 'Calendar escaped the launch year');
 	} else {
 		check(heading() === 'January 2027' && today() === '1', 'Browser did not replace the build date');
 		check(day(2).tagName === 'SPAN' && day(2).classList.contains('future'), 'Tomorrow unlocked early');
@@ -108,7 +110,7 @@ const checks = `
 		testClock.midnight('2027-02-01T00:00:00.050Z');
 		check(heading() === 'February 2027' && today() === '1', 'Month rollover did not update');
 		check(openDetail()?.dataset.activeKey === '2027-02-01', 'New-month devotion did not unlock');
-		check(!document.querySelector('[data-month-option="2027-12"]').disabled, 'December 2027 is unavailable');
+		check(months.includes('2027-12'), 'December 2027 is unavailable');
 		testClock.set('2027-03-01T10:00:00Z');
 		window.dispatchEvent(new Event('pageshow'));
 		check(heading() === 'March 2027' && today() === '1', 'Restored page did not update');
@@ -143,7 +145,8 @@ for (const route of ['index.html']) {
 			assert.match(html, /let todayKey = '';/, 'Production page contains no runtime calendar');
 			const withFixtures = html.replace(/const devotionData = (\[[^\n]*\]);/, (match) => `${match}\ndevotionData.push(...${JSON.stringify(futureDevotions)});`);
 			assert.notEqual(withFixtures, html, 'Scheduled devotion fixtures were not injected');
-			const runner = `<script>try { const scenario = ${JSON.stringify(scenario)}; ${checks}; document.documentElement.dataset.testResult = 'PASS'; } catch (error) { document.documentElement.dataset.testResult = 'FAIL: ' + error.message; }</script>`;
+			const months = JSON.parse(html.match(/const calendarMonths = (\[[^\n]*\]);/)[1]);
+			const runner = `<script>try { const months = ${JSON.stringify(months)}; const scenario = ${JSON.stringify(scenario)}; ${checks}; document.documentElement.dataset.testResult = 'PASS'; } catch (error) { document.documentElement.dataset.testResult = 'FAIL: ' + error.message; }</script>`;
 			const initialDate = scenario === 'december' ? '2026-12-02T23:59:59.000Z' : scenario === 'prelaunch' ? '2026-11-30T23:59:59.000Z' : scenario === 'archive' ? '2027-02-01T10:00:00Z' : '2027-01-01T23:59:59.000Z';
 			const fixture = withFixtures.replace('<head>', `<head>${clock(initialDate)}`).replace('</body>', `${runner}</body>`);
 			const caseDirectory = path.join(artifacts, `home-${scenario}`);
