@@ -14,7 +14,7 @@ const previewImage = devotion.data.thumbnail.replace(/\.svg$/i, '-share.jpg');
 const coverImage = devotion.data.thumbnail.replace(/\.svg$/i, '.png');
 ---
 
-<BaseLayout title={devotion.data.title} description={devotion.data.description} image={previewImage} imageAlt={devotion.data.alt} showBack>
+<BaseLayout title={devotion.data.title} description={devotion.data.description} image={previewImage} imageAlt={devotion.data.alt} showFooterDescription={false} showBack>
 	<article class="devotion">
 		<div class="devotion-meta-row">
 			<p class="eyebrow">{formatDate(devotion.data.date)} · {devotion.data.reading}</p>
