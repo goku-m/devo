@@ -76,18 +76,20 @@ body.homepage {
 .calendar-header .month-title, .calendar-header .month-heading:hover, .calendar-header .month-step { color: var(--theme-cream); }
 .calendar-header .month-step:hover:not(:disabled) { color: var(--theme-orange); }
 .day:not(.has-devotion) { background: var(--theme-day); }
-.day.has-devotion, .day.has-devotion:active { color: var(--theme-text); }
-.day.has-devotion:not(.today), .day.has-devotion:not(.today):active { color: var(--theme-cream); }
-.week-detail strong, .week-detail p, .week-detail a, .week-detail a:hover { color: var(--theme-text); }
-.week-detail.past strong, .week-detail.past p, .week-detail.past a, .week-detail.past a:hover { color: var(--theme-cream); }
+.day.has-devotion, .day.has-devotion:active { color: var(--theme-today-text); }
+.day.has-devotion:not(.today), .day.has-devotion:not(.today):active { color: var(--theme-past-text); }
+.week-detail strong, .week-detail p, .week-detail a, .week-detail a:hover { color: var(--theme-today-text); }
+.week-detail.past strong, .week-detail.past p, .week-detail.past a, .week-detail.past a:hover { color: var(--theme-past-text); }
 .week-detail a { text-decoration: underline; text-underline-offset: 3px; }
 .week-detail { align-items: stretch; flex-direction: row; gap: 18px; }
 .week-detail-thumbnail { aspect-ratio: 1; border-radius: 5px; flex: 0 0 104px; height: 104px; object-fit: cover; }
 .week-detail-copy { align-self: center; display: flex; flex: 1; flex-direction: column; gap: 7px; min-width: 0; }
+.week-detail strong { font-synthesis: weight; font-weight: 700; }
 .week-detail a, .week-detail a:active, .week-detail a:focus { background: transparent !important; -webkit-tap-highlight-color: transparent !important; }
 .day:not(.has-devotion) { box-shadow: 0 4px 12px rgba(var(--theme-shadow-rgb), .14); opacity: 1; }
 .day:not(.has-devotion) span { opacity: .58; }
-.day.today:not(.has-devotion) { box-shadow: inset 0 0 0 2px var(--theme-accent), 0 4px 12px rgba(var(--theme-shadow-rgb), .14); }
+.day.today:not(.has-devotion) { background: var(--theme-today); color: var(--theme-today-text); box-shadow: inset 0 0 0 2px var(--theme-accent), 0 4px 12px rgba(var(--theme-shadow-rgb), .14); }
+.day.today:not(.has-devotion) span { opacity: 1; }
 @media (max-width: 600px) { .week-detail { flex-direction: row; gap: 12px; padding: 14px; }.week-detail-thumbnail { flex-basis: 84px; height: 84px; }.week-detail-copy { gap: 5px; } }
 @media (max-width: 600px) {
 	html:has(body.homepage) { background: var(--theme-header); height: 100%; overflow: hidden; }
