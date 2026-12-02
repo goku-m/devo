@@ -12,7 +12,7 @@ mkdirSync('.astro', { recursive: true });
 const artifacts = mkdtempSync(path.resolve('.astro/calendar-tests-'));
 const futureDevotions = ['2027-01-01', '2027-01-02', '2027-01-31', '2027-02-01', '2027-12-31'].map((date) => ({
 	date, title: `Test devotion ${date}`, description: 'Scheduled devotion',
-	thumbnail: '/images/devotions/peace-in-the-waiting.png', alt: 'Sunrise', id: date,
+	thumbnail: '/images/devotions/tb5.jpg', alt: 'A white dove surrounded by colorful light', id: date,
 }));
 
 const clock = (initialDate) => `<script>

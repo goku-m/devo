@@ -3,8 +3,9 @@ title: Holy Spirit; The One Who Helps
 description: Kindness can turn a tense moment into an open door for grace.
 date: 2026-12-02
 reading: Proverbs 15:1
-thumbnail: /images/devotions/a-gentle-answer.svg
-alt: Warm light through a quiet window
+scripture: "A soft answer turneth away wrath: but grievous words stir up anger."
+thumbnail: /images/devotions/tb2.jpg
+alt: A white dove surrounded by swirling orange, yellow, and blue shapes
 featured: false
 ---
 
@@ -14,6 +15,9 @@ Before you answer, make room for a breath. Ask the Spirit to shape your tone as 
 
 Let grace have the first word today.
 
-### Prayer
+## Reflection
 
+Which conversation needs a gentler response today? Pause and ask the Holy Spirit to guide your words.
+
+## Prayer
 God, make my words patient and healing. Give me wisdom to answer with grace, even when I feel defensive. Amen.

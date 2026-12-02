@@ -12,15 +12,29 @@ title: A New Devotion
 description: A short summary shown on the home page.
 date: 2027-01-01
 reading: John 3:16
-thumbnail: /images/devotions/my-new-devotion.svg
+scripture: "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life."
+scriptureVersion: KJV
+thumbnail: /images/devotions/my-new-devotion.jpg
 alt: A description of the thumbnail image
 featured: false
 ---
 
 Write the devotion here in Markdown.
+
+## Reflection
+
+Where can you make room for the Holy Spirit today?
+
+## Prayer
+
+Holy Spirit, guide my thoughts and steps today. Amen.
 ```
 
-Add the matching SVG thumbnail to `public/images/devotions` and a 1200 × 630 JPEG named `<slug>-share.jpg` for social link previews. Set `featured: true` to make an entry the large featured devotion on the home page.
+`scripture` is the verse text displayed in a blockquote below the devotion title and description. `scriptureVersion` defaults to `KJV`. If the verse text is omitted, only the `reading` reference appears in the date and scripture panel. Each devotion page shows its own scripture.
+
+Add a `## Reflection` or `### Reflection` section before Prayer. The text in `## Prayer` or `### Prayer` also appears over the devotion image. Keep the prayer to a short, plain-text paragraph. Editing the Prayer section updates both places.
+
+Add one JPG image to `public/images/devotions` and point `thumbnail` at it. The same image is used for the calendar thumbnail, devotion image, and social link preview. Image dimensions are read automatically, and the preview URL gets a content version so replacing an image produces a fresh image URL. Use clear JPGs at least 500 pixels wide; larger images give sharper previews. No SVG, PNG, or separate share copy is needed.
 
 ## Commands
 

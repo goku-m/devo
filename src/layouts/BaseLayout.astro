@@ -1,17 +1,19 @@
 ---
 import '../styles/themes.css';
+import { getDevotionImage } from '../lib/devotion-images';
 interface Props { title?: string; description?: string; image?: string; imageAlt?: string; bodyClass?: string; showFooterDescription?: boolean; }
 const {
 	title = 'Devotion Calendar',
 	description = 'A quiet place for daily devotion and reflection.',
-	image = '/images/devotions/peace-in-the-waiting-share.jpg',
-	imageAlt = 'A sunrise over calm water',
+	image = '/images/devotions/tb5.jpg',
+	imageAlt = 'A white dove with spread wings surrounded by colorful rays of light',
 	bodyClass,
 	showFooterDescription = true,
 } = Astro.props;
 const siteUrl = Astro.site ?? Astro.url.origin;
 const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
-const imageUrl = new URL(image, siteUrl).href;
+const imageData = await getDevotionImage(image);
+const imageUrl = new URL(imageData.previewSrc, siteUrl).href;
 ---
 <!doctype html>
 <html lang="en" data-theme="cream-blue-orange">
@@ -21,7 +23,7 @@ const imageUrl = new URL(image, siteUrl).href;
 		<meta name="description" content={description} /><link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="canonical" href={pageUrl} />
 		<meta property="og:type" content="article" /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={pageUrl} />
-		{imageUrl && <><meta property="og:image" content={imageUrl} /><meta property="og:image:secure_url" content={imageUrl} /><meta property="og:image:type" content="image/jpeg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content={imageAlt} /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={imageUrl} /><meta name="twitter:image:alt" content={imageAlt} /></>}
+		{imageUrl && <><meta property="og:image" content={imageUrl} /><meta property="og:image:secure_url" content={imageUrl} /><meta property="og:image:type" content="image/jpeg" /><meta property="og:image:width" content={String(imageData.width)} /><meta property="og:image:height" content={String(imageData.height)} /><meta property="og:image:alt" content={imageAlt} /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={imageUrl} /><meta name="twitter:image:alt" content={imageAlt} /></>}
 		<title>{title}</title>
 	</head>
 	<body class={bodyClass}>
