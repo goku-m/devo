@@ -1,0 +1,23 @@
+/* Palette 1: Cream, Blue & Orange. */
+:root[data-theme='cream-blue-orange'] {
+	--theme-cream: #e9d9ca;
+	--theme-blue: #4d6080;
+	--theme-header: var(--theme-blue);
+	--theme-orange: #f6b580;
+	--theme-page: #f5ede6;
+	--theme-surface: var(--theme-cream);
+	--theme-day: #f7f0e9;
+	--theme-text: #29364b;
+	--theme-heading: var(--theme-blue);
+	--theme-muted: #616c7e;
+	--theme-border: #cbbcac;
+	--theme-soft-blue: #d5dce6;
+	--theme-soft-blue-hover: #c6d0de;
+	--theme-blue-border: #aebbd0;
+	--theme-accent: var(--theme-orange);
+	--theme-link: #97400d;
+	--theme-link-hover: #703009;
+	--theme-past: var(--theme-blue);
+	--theme-today: var(--theme-orange);
+	--theme-shadow-rgb: 77, 96, 128;
+}
