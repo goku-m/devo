@@ -22,6 +22,56 @@ const devotionData = Astro.props.devotions.map((devotion) => ({
 	const weeksContainer = document.querySelector('[data-calendar-weeks]');
 	const heading = document.querySelector('[data-calendar-heading]');
 	const modal = document.querySelector('[data-month-modal]');
+	const main = document.querySelector('body.homepage main');
+	let layoutFrame;
+	const fitCalendar = () => {
+		layoutFrame = undefined;
+		if (!calendar || !main || !weeksContainer) return;
+		if (!window.matchMedia('(max-width: 600px)').matches) {
+			calendar.style.removeProperty('--calendar-day-height');
+			return;
+		}
+		const weeks = [...weeksContainer.querySelectorAll('[data-week]')];
+		const row = weeksContainer.querySelector('.day-row');
+		const weekdays = calendar.querySelector('.weekdays');
+		if (!weeks.length || !row || !weekdays) return;
+		const number = (value) => parseFloat(value) || 0;
+		const mainStyle = getComputedStyle(main);
+		const calendarStyle = getComputedStyle(calendar);
+		const weeksStyle = getComputedStyle(weeksContainer);
+		const detail = weeksContainer.querySelector('[data-week-detail]:not([hidden])');
+		const detailStyle = detail ? getComputedStyle(detail) : null;
+		// Reserve the real height of wrapped preview text, padding, and the footer.
+		const available = main.clientHeight - number(mainStyle.paddingTop) - number(mainStyle.paddingBottom);
+		const chrome = number(calendarStyle.paddingTop) + number(calendarStyle.paddingBottom)
+			+ number(calendarStyle.borderTopWidth) + number(calendarStyle.borderBottomWidth)
+			+ weekdays.getBoundingClientRect().height + number(weeksStyle.paddingTop) + number(weeksStyle.paddingBottom);
+		const gaps = weeks.reduce((sum, week) => {
+			const style = getComputedStyle(week);
+			return sum + number(style.marginTop) + number(style.marginBottom);
+		}, 0);
+		const detailHeight = detail ? detail.getBoundingClientRect().height + number(detailStyle.marginTop) + number(detailStyle.marginBottom) : 0;
+		const gap = number(getComputedStyle(row).columnGap);
+		const preferred = Math.max(45, (row.getBoundingClientRect().width - gap * 6) / 7);
+		const height = Math.max(32, Math.floor(Math.min(preferred, (available - chrome - gaps - detailHeight) / weeks.length)));
+		calendar.style.setProperty('--calendar-day-height', `${height}px`);
+	};
+	const scheduleCalendarFit = () => {
+		if (layoutFrame === undefined) layoutFrame = window.requestAnimationFrame(fitCalendar);
+	};
+	const layoutObserver = new ResizeObserver(scheduleCalendarFit);
+	const updateCalendarLayout = () => {
+		layoutObserver.disconnect();
+		if (main) layoutObserver.observe(main);
+		const detail = weeksContainer?.querySelector('[data-week-detail]:not([hidden])');
+		if (detail) layoutObserver.observe(detail);
+		const weekdays = calendar?.querySelector('.weekdays');
+		if (weekdays) layoutObserver.observe(weekdays);
+		scheduleCalendarFit();
+	};
+	window.addEventListener('resize', scheduleCalendarFit);
+	document.fonts.ready.then(scheduleCalendarFit);
+	document.fonts.addEventListener('loadingdone', scheduleCalendarFit);
 	const updateMonthSteps = (monthKey) => {
 		const index = availableMonths.indexOf(monthKey);
 		document.querySelectorAll('[data-month-step]').forEach((button) => {
@@ -58,7 +108,7 @@ const devotionData = Astro.props.devotions.map((devotion) => ({
 			if (!detail || !title || !description || !link || !thumbnail) return;
 			const isOpen = !detail.hidden && detail.dataset.activeKey === button.dataset.key;
 			closeDetails();
-			if (isOpen) return;
+			if (isOpen) { updateCalendarLayout(); return; }
 			title.textContent = button.dataset.title ?? '';
 			description.textContent = button.dataset.description ?? '';
 			thumbnail.setAttribute('src', button.dataset.thumbnail ?? '');
@@ -68,6 +118,7 @@ const devotionData = Astro.props.devotions.map((devotion) => ({
 			detail.classList.toggle('past', !button.classList.contains('today'));
 			button.classList.add('is-open');
 			detail.hidden = false;
+			updateCalendarLayout();
 		});
 	});
 	const renderMonth = (monthKey) => {
@@ -109,6 +160,7 @@ const devotionData = Astro.props.devotions.map((devotion) => ({
 			const link = document.createElement('a'); link.dataset.detailLink = ''; link.href = current ? `/devotions/${current.devotion.id}` : '#'; link.textContent = 'Read more'; copy.append(title, description, link); detail.append(thumbnail, copy); weekElement.append(detail); weeksContainer.append(weekElement);
 		});
 		bindDayButtons();
+		updateCalendarLayout();
 	};
 	const openModal = () => { if (modal) { modal.hidden = false; document.body.classList.add('modal-open'); } };
 	const closeModal = () => { if (modal) { modal.hidden = true; document.body.classList.remove('modal-open'); } };
