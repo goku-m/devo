@@ -61,15 +61,19 @@ const checks = `
 	document.querySelector('[data-calendar-heading]').click();
 	check(!document.querySelector('[data-month-modal], [data-calendar-trigger], [role="dialog"]'), 'Month picker must be removed');
 	if (scenario === 'december') {
+		const reflection = () => document.querySelector('[data-today-reflection]').textContent;
+		check(reflection().includes('Which conversation needs a gentler response today?'), 'Reflection does not match December 2');
 		check(heading() === 'December 2026' && today() === '2', 'Testing month did not open by default');
 		check(day(1).dataset.key === '2026-12-01' && day(2).dataset.key === '2026-12-02', 'First two December devotions are missing');
 		check(day(3).tagName === 'SPAN' && day(3).classList.contains('future'), 'December test devotion unlocked early');
 		check(openDetail()?.querySelector('[data-detail-link]').getAttribute('href') === '/devotions/a-gentle-answer', 'December 2 has the wrong devotion');
 		day(1).click();
+		check(reflection().includes('Which conversation needs a gentler response today?'), 'Selecting an archive date changed today reflection');
 		check(openDetail()?.querySelector('[data-detail-link]').getAttribute('href') === '/devotions/when-you-feel-small', 'December 1 has the wrong devotion');
 		check(document.querySelector('[data-month-step="-1"]').disabled, 'Testing month allows navigation to November');
 		check(!document.querySelector('[data-month-step="1"]').disabled, 'January 2027 is unreachable from December');
 		testClock.midnight('2026-12-03T00:00:00.050Z');
+		check(reflection().includes('What opportunity has God placed before you today?'), 'Reflection did not update at midnight');
 		check(today() === '3' && day(3).tagName === 'BUTTON', 'Next testing day did not unlock');
 		check(openDetail()?.querySelector('[data-detail-link]').getAttribute('href') === '/devotions/made-for-this-moment', 'December 3 has the wrong devotion');
 	} else if (scenario === 'prelaunch') {

@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DevotionCalendarScript from '../components/DevotionCalendarScript.astro';
 import { CALENDAR_MONTHS, getDefaultCalendarMonth } from '../lib/calendar';
+import { getDevotionReflection } from '../lib/devotion-reflection';
 
 const devotions = await getCollection('devotions', ({ data }) => CALENDAR_MONTHS.includes(data.date.toISOString().slice(0, 7)));
 // Initial static markup; the shared browser script refreshes all date-dependent UI.
@@ -24,7 +25,7 @@ const calendarDays = [...Array.from({ length: firstDay }, () => null), ...days];
 const weeks = Array.from({ length: Math.ceil(calendarDays.length / 7) }, (_, index) => calendarDays.slice(index * 7, index * 7 + 7));
 ---
 
-<BaseLayout title="Devotion Calendar" description="Browse daily devotions by date." bodyClass="homepage">
+<BaseLayout title="Devotion Calendar" description="Browse daily devotions by date." bodyClass="homepage" reflection={getDevotionReflection(devotionByDate.get(todayKey)?.body)}>
 	<header slot="header" class="calendar-header">
 		<nav class="month-navigation" aria-label="Calendar month navigation"><button class="month-step" type="button" data-month-step="-1" aria-label="Previous month">‹</button><h2 class="month-title" data-calendar-heading>{monthName}</h2><button class="month-step" type="button" data-month-step="1" aria-label="Next month">›</button></nav>
 	</header>

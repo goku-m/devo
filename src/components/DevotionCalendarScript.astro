@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { CALENDAR_MONTHS } from '../lib/calendar';
+import { getDevotionReflection } from '../lib/devotion-reflection';
 
 interface Props { devotions: CollectionEntry<'devotions'>[]; }
 const devotionData = Astro.props.devotions.map((devotion) => ({
@@ -10,6 +11,7 @@ const devotionData = Astro.props.devotions.map((devotion) => ({
 	thumbnail: devotion.data.thumbnail,
 	alt: devotion.data.alt,
 	id: devotion.id,
+	reflection: getDevotionReflection(devotion.body),
 }));
 ---
 
@@ -159,6 +161,8 @@ const devotionData = Astro.props.devotions.map((devotion) => ({
 		const currentDay = now.toISOString().slice(0, 10);
 		if (currentDay !== todayKey) {
 			todayKey = currentDay;
+			const reflection = document.querySelector('[data-today-reflection]');
+			if (reflection) reflection.textContent = devotionData.find((devotion) => devotion.date === todayKey)?.reflection || 'No reflection is available for today.';
 			// Follow today within the configured testing and launch calendar range.
 			const month = todayKey.slice(0, 7);
 			const firstMonth = availableMonths[0];
