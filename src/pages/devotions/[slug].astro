@@ -17,7 +17,7 @@ const prayerSection = devotion.body?.split(/^#{1,3}\s+/m).find((section: string)
 const prayer = prayerSection?.replace(/^Prayer\s*\r?\n/i, '').trim();
 ---
 
-<BaseLayout title={devotion.data.title} description={devotion.data.description} image={coverImage.src} imageAlt={devotion.data.alt} bodyClass="devotion-page" showBack>
+<BaseLayout title={devotion.data.title} description={devotion.data.description} image={coverImage.src} imageAlt={devotion.data.alt} previewKey={devotion.id} previewDate={devotion.data.date} bodyClass="devotion-page" showBack>
 	<article class="devotion">
 		<div class="devotion-meta-row">
 			<p class="eyebrow">{formatDate(devotion.data.date)} · {devotion.data.reading}</p>
