@@ -35,7 +35,6 @@ function cardOverlay(title: string, date?: Date): Buffer {
 		<defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="30%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".6"/></linearGradient></defs>
 		<rect width="${width}" height="${height}" fill="#000" opacity=".38"/>
 		<rect width="${width}" height="${height}" fill="url(#shade)"/>
-		<text x="180" y="122" fill="#fff8f0" font-family="Arial, DejaVu Sans, sans-serif" font-size="36" font-weight="700" letter-spacing="3">SPIRIT ARMY</text>
 		<text fill="#fff8f0" font-family="Arial, DejaVu Sans, sans-serif" font-size="${fontSize}" font-weight="700">${titleLines}</text>
 		<rect x="72" y="521" width="92" height="4" rx="2" fill="#f6b580"/>
 		<text x="72" y="574" fill="#f6b580" font-family="Arial, DejaVu Sans, sans-serif" font-size="32" font-weight="700">${escapeXml(label)}</text>
@@ -57,7 +56,7 @@ export const getStaticPaths = (async () => {
 export const GET: APIRoute = async ({ props }) => {
 	const { image, title, date } = props as { image: string; title: string; date?: Date };
 	const source = await readFile(resolve('public', image.slice(1)));
-	const logo = await sharp(await readFile(resolve('public/favicon.svg'))).resize(88, 88).png().toBuffer();
+	const logo = await sharp(await readFile(resolve('public/favicon.svg'))).resize(116, 116).png().toBuffer();
 	const preview = await sharp(source)
 		.resize(width, height, { fit: 'cover', position: 'centre' })
 		.composite([

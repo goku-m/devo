@@ -34,7 +34,7 @@ Holy Spirit, guide my thoughts and steps today. Amen.
 
 Add a `## Reflection` or `### Reflection` section before Prayer. The text in `## Prayer` or `### Prayer` also appears over the devotion image. Keep the prayer to a short, plain-text paragraph. Editing the Prayer section updates both places.
 
-Add one JPG image to `public/images/devotions` and point `thumbnail` at it. The original image appears in the calendar and devotion page. The build generates a separate 1200 × 630 JPG with a dark overlay, logo, title, and date for each devotion's social link preview. The homepage preview uses the site title and a daily devotions label in place of a date. Preview URLs change when the image or displayed text changes. Use clear JPGs at least 500 pixels wide; larger images give sharper previews. No SVG, PNG, or separate share copy is needed.
+Add one JPG image to `public/images/devotions` and point `thumbnail` at it. The original image appears in the calendar and devotion page. The build generates a separate 1200 × 630 JPG with a dark overlay, the transparent dove logo, title, and date for each devotion's social link preview. The homepage preview uses the site title and a daily devotions label in place of a date. Preview URLs change when the image or displayed text changes. Use clear JPGs at least 500 pixels wide; larger images give sharper previews. No SVG, PNG, or separate share copy is needed.
 
 ## Commands
 
