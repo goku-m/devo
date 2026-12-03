@@ -15,10 +15,8 @@ If the future feels unclear, you can still choose honesty, kindness, prayer, and
 
 Take the next step. More light will meet you there.
 
-### Reflection
-
+## Reflection
 What is one faithful step you can take today? Ask the Holy Spirit to guide you, even when the whole path is unclear.
 
-### Prayer
-
+## Prayer
 God, give me courage for the next faithful step. Help me trust Your guidance when I cannot see very far ahead. Amen.

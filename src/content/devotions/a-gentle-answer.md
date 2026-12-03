@@ -16,7 +16,6 @@ Before you answer, make room for a breath. Ask the Spirit to shape your tone as 
 Let grace have the first word today.
 
 ## Reflection
-
 Which conversation needs a gentler response today? Pause and ask the Holy Spirit to guide your words.
 
 ## Prayer

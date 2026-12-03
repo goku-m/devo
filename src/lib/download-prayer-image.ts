@@ -45,6 +45,7 @@ export async function downloadPrayerImage(banner: HTMLElement, filename: string)
 	const prayer = caption.querySelector('p')?.textContent?.trim() ?? '';
 	const label = caption.querySelector('.prayer-label');
 	const domain = caption.querySelector('.prayer-domain');
+	const logo = caption.querySelector('svg.prayer-logo');
 	let fontSize = 64;
 	let lines: string[] = [];
 	do {
@@ -59,6 +60,24 @@ export async function downloadPrayerImage(banner: HTMLElement, filename: string)
 	const lineHeight = fontSize * 1.4;
 	const labelHeight = label ? 104 : 0;
 	const top = Math.max(80, (size - labelHeight - lines.length * lineHeight) / 2 - 40);
+	if (logo) {
+		context.save();
+		context.translate(48, 48);
+		context.scale(88 / 64, 88 / 64);
+		logo.querySelectorAll('path').forEach((element) => {
+			const path = new Path2D(element.getAttribute('d') ?? '');
+			const style = getComputedStyle(element);
+			if (style.fill !== 'none') { context.fillStyle = style.fill; context.fill(path); }
+			if (style.stroke !== 'none') {
+				context.strokeStyle = style.stroke;
+				context.lineWidth = parseFloat(style.strokeWidth);
+				context.lineCap = 'round';
+				context.lineJoin = 'round';
+				context.stroke(path);
+			}
+		});
+		context.restore();
+	}
 	if (label) {
 		context.font = `56px ${fontFamily}`;
 		context.fillStyle = getComputedStyle(label).color;

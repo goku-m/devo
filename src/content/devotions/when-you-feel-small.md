@@ -15,10 +15,8 @@ But God has never measured faithfulness by applause or scale. He sees the heart 
 
 Bring what you have today. It is enough to begin.
 
-### Reflection
-
+## Reflection
 Where has comparison made you feel small? Ask the Holy Spirit to help you see the value God has placed within you.
 
-### Prayer
-
+## Prayer
 Lord, help me stop measuring my worth by comparison. Make me faithful with what is in my hands today. Amen.

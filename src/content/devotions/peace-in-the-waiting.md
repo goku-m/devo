@@ -15,12 +15,9 @@ The Lord meets us in the quiet spaces. He strengthens what feels tired and stead
 
 Today, release the pressure to solve everything at once. Take the next faithful step, and trust God with the steps you cannot see yet.
 
-> Be strong and let your heart take courage; wait for the Lord.
 
-### Reflection
-
+## Reflection
 What are you waiting for today? Invite the Holy Spirit to help you recognize His presence while you trust God with the outcome.
 
-### Prayer
-
+## Prayer
 Lord, teach me to wait with a hopeful heart. Help me notice Your presence today and trust Your timing with what is still unfolding. Amen.

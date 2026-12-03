@@ -1,15 +1,13 @@
 ---
 import '../styles/themes.css';
 import { getDevotionImage } from '../lib/devotion-images';
-interface Props { title?: string; description?: string; image?: string; imageAlt?: string; bodyClass?: string; showFooterDescription?: boolean; reflection?: string; }
+interface Props { title?: string; description?: string; image?: string; imageAlt?: string; bodyClass?: string; }
 const {
 	title = 'Devotion Calendar',
 	description = 'A quiet place for daily devotion and reflection.',
 	image = '/images/devotions/tb5.jpg',
 	imageAlt = 'A white dove with spread wings surrounded by colorful rays of light',
 	bodyClass,
-	showFooterDescription = true,
-	reflection = '',
 } = Astro.props;
 const siteUrl = Astro.site ?? Astro.url.origin;
 const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
@@ -30,7 +28,7 @@ const imageUrl = new URL(imageData.previewSrc, siteUrl).href;
 	<body class={bodyClass}>
 		<slot name="header" />
 		<main><slot /></main>
-		{showFooterDescription && <aside class="site-description"><h2>Todays Refection</h2><p data-today-reflection>{reflection || 'No reflection is available for today.'}</p></aside>}
+		<slot name="before-footer" />
 		<footer>
 			<p>www.spiritarmy.com</p>
 		</footer>
@@ -55,15 +53,9 @@ a, button, [role="button"] { -webkit-tap-highlight-color: rgba(0, 0, 0, 0) !impo
 .site-header { align-items: center; display: flex; justify-content: space-between; margin: 0 auto; max-width: 1160px; padding: 28px 28px 20px; }.brand-group { align-items: center; display: flex; gap: 10px; }.brand { align-items: center; display: inline-flex; font-family: 'Patrick Hand', 'Segoe Print', cursive; font-size: 1.55rem; text-decoration: none; }.back-button { align-items: center; border: 1px solid var(--theme-border); border-radius: 6px; color: var(--theme-muted); display: inline-flex; height: 36px; justify-content: center; width: 36px; }.back-button:hover { background: var(--theme-surface); color: var(--theme-link); }.back-button svg { fill: none; height: 21px; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; width: 21px; } nav a { color: var(--theme-muted); font-size: 1rem; text-decoration: none; } nav a:hover { color: var(--theme-link); }
 main { flex: 1; margin: 0 auto; max-width: 1160px; padding: 44px 28px 96px; width: 100%; } footer { border-top: 1px solid var(--theme-border); color: var(--theme-muted); font-size: 1rem; margin: 0 auto; max-width: 1104px; padding: 23px 28px 35px; width: 100%; } footer p { margin: 0; }.eyebrow { color: var(--theme-link); font-size: .95rem; letter-spacing: .08em; margin: 0 0 14px; text-transform: uppercase; } h1, h2, h3 { font-family: 'Patrick Hand', 'Segoe Print', cursive; font-weight: 400; }.calendar-link { align-items: center; border: 1px solid var(--theme-border); border-radius: 6px; color: var(--theme-muted); display: inline-flex; height: 36px; justify-content: center; width: 36px; }.calendar-link:hover { background: var(--theme-surface); color: var(--theme-link); }.calendar-link svg { fill: none; height: 25px; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; width: 25px; } @media (max-width: 600px) { .site-header { padding-inline: 20px; } main { padding-inline: 20px; padding-top: 30px; padding-bottom: calc(100px + env(safe-area-inset-bottom)); } footer { background: var(--theme-page); bottom: 0; left: 0; margin: 0; max-width: none; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); position: fixed; text-align: center; z-index: 20; } }
 footer { align-items: flex-start; display: flex; flex-direction: column; flex-shrink: 0; gap: 6px; justify-content: center; line-height: 1.4; min-height: calc(1lh + 59px); }
-.site-description { background: var(--theme-cream); color: var(--theme-text); display: flex; flex-direction: column; flex-shrink: 0; font-size: .95rem; gap: 8px; line-height: 1.4; margin: 0 auto; max-width: 1104px; padding-bottom: 8px; width: 100%; }
-.site-description h2 { background: var(--theme-blue); color: var(--theme-cream); font-size: 1.05rem; margin: 0; padding: 4px 28px; }
-.site-description p { background: var(--theme-orange); margin: 0; padding: 16px 28px; white-space: pre-line; }
 footer { background: var(--theme-blue); border-top-color: var(--theme-blue); color: var(--theme-cream); }
 @media (max-width: 600px) {
 	html { background: var(--theme-blue); }
-	.site-description { max-width: none; text-align: center; }
-	.site-description h2 { padding-inline: 20px; }
-	.site-description p { padding: 12px 20px; }
 	footer { align-items: center; min-height: calc(1lh + 25px + env(safe-area-inset-bottom)); }
 }
 </style>
