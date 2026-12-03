@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "astro dev --host 0.0.0.0",
     "build": "astro build",
+    "generate:icons": "node scripts/generate-icons.mjs",
     "test:calendar": "astro build && node --test tests/calendar.test.mjs tests/calendar-layout.test.mjs",
     "preview": "astro preview",
     "astro": "astro"

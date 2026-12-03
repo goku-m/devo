@@ -56,7 +56,8 @@ export const getStaticPaths = (async () => {
 export const GET: APIRoute = async ({ props }) => {
 	const { image, title, date } = props as { image: string; title: string; date?: Date };
 	const source = await readFile(resolve('public', image.slice(1)));
-	const logo = await sharp(await readFile(resolve('public/favicon.svg'))).resize(116, 116).png().toBuffer();
+	const faviconSvg = await readFile(resolve('public/favicon.svg'), 'utf8');
+	const logo = await sharp(Buffer.from(faviconSvg.replace(/color="#[0-9a-f]{6}"/i, 'color="#f6b580"'))).resize(116, 116).png().toBuffer();
 	const preview = await sharp(source)
 		.resize(width, height, { fit: 'cover', position: 'centre' })
 		.composite([

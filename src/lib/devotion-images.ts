@@ -24,7 +24,7 @@ export async function getDevotionImage(src: string) {
 
 export function getSocialPreviewSrc(key: string, imageVersion: string, title: string, date?: Date) {
 	const version = createHash('sha256')
-		.update(JSON.stringify([imageVersion, title, date?.toISOString(), 'social-card-v3']))
+		.update(JSON.stringify([imageVersion, title, date?.toISOString(), 'social-card-v4']))
 		.digest('hex').slice(0, 12);
 	return `/images/social/${key}.jpg?v=${version}`;
 }

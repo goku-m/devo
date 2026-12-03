@@ -36,6 +36,8 @@ Add a `## Reflection` or `### Reflection` section before Prayer. The text in `##
 
 Add one JPG image to `public/images/devotions` and point `thumbnail` at it. The original image appears in the calendar and devotion page. The build generates a separate 1200 × 630 JPG with a dark overlay, the transparent dove logo, title, and date for each devotion's social link preview. The homepage preview uses the site title and a daily devotions label in place of a date. Preview URLs change when the image or displayed text changes. Use clear JPGs at least 500 pixels wide; larger images give sharper previews. No SVG, PNG, or separate share copy is needed.
 
+The favicon source is `public/favicon.svg`. After changing it, run `npm run generate:icons` to refresh the PNG and ICO fallbacks used by link cards and browsers.
+
 ## Commands
 
 ```sh
