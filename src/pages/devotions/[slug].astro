@@ -143,7 +143,8 @@ const prayer = prayerSection?.replace(/^Prayer\s*\r?\n/i, '').trim();
 .devotion-calendar-link:hover { background: var(--theme-orange); border-color: var(--theme-orange); color: var(--theme-text); }
 .devotion-calendar-link:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 3px; }
 .devotion .share-button { background: var(--theme-orange); border-color: var(--theme-orange); color: var(--theme-text); }
-.devotion .share-button:hover { background: var(--theme-page); border-color: var(--theme-blue); }
+@media (hover: hover) and (pointer: fine) { .devotion .share-button:hover { background: var(--theme-page); border-color: var(--theme-blue); } }
+.devotion .share-button:active { background: var(--theme-orange); border-color: var(--theme-orange); }
 .devotion-actions { align-items: center; display: flex; flex-wrap: nowrap; gap: 8px; max-width: 360px; width: 100%; }
 .devotion-actions .share-button, .devotion-actions .devotion-action { flex: 1 1 0; font-size: .95rem; gap: 6px; justify-content: center; line-height: 1.2; min-height: 40px; min-width: 0; padding: 8px 6px; white-space: nowrap; }
 .devotion-actions .share-button svg { flex: 0 0 16px; height: 16px; width: 16px; }
