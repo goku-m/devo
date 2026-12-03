@@ -27,10 +27,13 @@ export async function downloadPrayerImage(banner: HTMLElement, filename: string)
 	if (!context) throw new Error('Image downloads are unavailable.');
 
 	// Match the square crop and tint shown on the page.
-	const scale = Math.max(size / image.naturalWidth, size / image.naturalHeight);
+	const scale = Math.max(size / image.naturalWidth, size / image.naturalHeight) * 1.02;
 	const width = image.naturalWidth * scale;
 	const height = image.naturalHeight * scale;
+	context.save();
+	context.filter = 'blur(4px)';
 	context.drawImage(image, (size - width) / 2, (size - height) / 2, width, height);
+	context.restore();
 	const bannerStyle = getComputedStyle(banner);
 	const overlay = context.createLinearGradient(0, 0, size, size);
 	overlay.addColorStop(0, bannerStyle.getPropertyValue('--prayer-overlay-start').trim());
@@ -44,25 +47,28 @@ export async function downloadPrayerImage(banner: HTMLElement, filename: string)
 	const fontFamily = captionStyle.fontFamily;
 	const prayer = caption.querySelector('p')?.textContent?.trim() ?? '';
 	const label = caption.querySelector('.prayer-label');
+	const reference = caption.querySelector('.prayer-reference');
 	const domain = caption.querySelector('.prayer-domain');
 	const logo = caption.querySelector('svg.prayer-logo');
-	let fontSize = 64;
+	let fontSize = 56;
 	let lines: string[] = [];
 	do {
 		context.font = `${fontSize}px ${fontFamily}`;
 		lines = prayer ? wrapText(context, prayer, 880) : [];
-		if (lines.length * fontSize * 1.4 <= 650) break;
+		if (lines.length * fontSize * 1.4 <= 520) break;
 		fontSize -= 2;
 	} while (fontSize > 12);
 
 	context.textAlign = 'center';
 	context.textBaseline = 'top';
 	const lineHeight = fontSize * 1.4;
-	const labelHeight = label ? 104 : 0;
-	const top = Math.max(80, (size - labelHeight - lines.length * lineHeight) / 2 - 40);
+	const labelHeight = label ? (reference ? 132 : 84) : 0;
+	const logoHeight = logo ? 120 : 0;
+	const groupTop = Math.max(96, (size - 140 - logoHeight - labelHeight - lines.length * lineHeight) / 2);
+	const top = groupTop + logoHeight;
 	if (logo) {
 		context.save();
-		context.translate(48, 48);
+		context.translate((size - 88) / 2, groupTop);
 		context.scale(88 / 64, 88 / 64);
 		logo.querySelectorAll('path').forEach((element) => {
 			const path = new Path2D(element.getAttribute('d') ?? '');
@@ -79,14 +85,23 @@ export async function downloadPrayerImage(banner: HTMLElement, filename: string)
 		context.restore();
 	}
 	if (label) {
-		context.font = `56px ${fontFamily}`;
+		context.font = `48px ${fontFamily}`;
 		context.fillStyle = getComputedStyle(label).color;
 		context.fillText(label.textContent ?? "Today's Prayer", size / 2, top);
 	}
+	if (reference) {
+		context.font = `36px ${fontFamily}`;
+		context.fillStyle = getComputedStyle(reference).color;
+		context.fillText(reference.textContent ?? '', size / 2, top + 62);
+	}
 	context.font = `${fontSize}px ${fontFamily}`;
 	context.fillStyle = captionStyle.color;
-	lines.forEach((line, index) => context.fillText(line, size / 2, top + labelHeight + index * lineHeight));
-	context.font = `44px ${fontFamily}`;
+	context.textAlign = 'left';
+	lines.forEach((line, index) => context.fillText(line, 100, top + labelHeight + index * lineHeight));
+	context.fillStyle = label ? getComputedStyle(label).color : '#f6b580';
+	context.fillRect((size - 108) / 2, size - 128, 108, 2);
+	context.textAlign = 'center';
+	context.font = `46px ${fontFamily}`;
 	context.textBaseline = 'bottom';
 	context.fillStyle = domain ? getComputedStyle(domain).color : captionStyle.color;
 	context.fillText(domain?.textContent ?? 'www.spiritarmy.com', size / 2, size - 60);

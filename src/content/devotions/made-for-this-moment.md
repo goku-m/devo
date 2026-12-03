@@ -18,5 +18,9 @@ Look at today, not the entire staircase. The Lord is already present in the mome
 ## Reflection
 What opportunity has God placed before you today? Ask the Holy Spirit for courage to take the next faithful step.
 
+## Confession
+What opportunity has God placed before you today? Ask the Holy Spirit for courage to take the next faithful step.
+
+
 ## Prayer
 Father, help me walk faithfully in the opportunity before me. Give me courage for today and trust for tomorrow. Amen.

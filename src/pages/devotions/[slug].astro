@@ -45,7 +45,7 @@ const prayer = prayerSection?.replace(/^Prayer\s*\r?\n/i, '').trim();
 			<img class="cover" src={coverImage.src} alt={devotion.data.alt} width={coverImage.width} height={coverImage.height} />
 			<figcaption class="prayer-caption">
 				<DoveMark class="prayer-logo" />
-				{prayer && <><span class="prayer-label">Today's Prayer</span><p>{prayer}</p></>}
+				{prayer && <><span class="prayer-label">Today's Prayer</span><span class="prayer-reference">{devotion.data.reading}</span><p>{prayer}</p></>}
 				<span class="prayer-domain">www.spiritarmy.com</span>
 			</figcaption>
 		</figure>
@@ -160,7 +160,7 @@ const prayer = prayerSection?.replace(/^Prayer\s*\r?\n/i, '').trim();
 .scripture-quote { border-left: 3px solid var(--theme-accent); color: var(--theme-heading); font-size: clamp(1.2rem, 3vw, 1.55rem); font-style: italic; line-height: 1.45; margin: 28px 0 0; max-width: 650px; padding: 8px 0 8px 20px; }
 .scripture-quote p { margin: 0; }
 .scripture-quote cite { color: var(--theme-muted); display: block; font-size: 1rem; font-style: normal; margin-top: 10px; }
-.prayer-card { background: var(--theme-page); border: 2px solid var(--theme-orange); border-radius: 10px; box-shadow: 0 6px 18px rgba(var(--theme-shadow-rgb), .14); margin-top: 12px; overflow: hidden; }
+.prayer-card { background: var(--theme-page); border: 0; border-radius: 10px; box-shadow: 0 6px 18px rgba(var(--theme-shadow-rgb), .14); margin-top: 12px; overflow: hidden; }
 .prayer-card-actions { align-items: center; display: flex; flex-direction: column; gap: 12px; padding: 16px; text-align: center; }
 .download-button { align-items: center; background: var(--theme-blue); border: 1px solid var(--theme-orange); border-radius: 6px; color: var(--theme-cream); cursor: pointer; display: inline-flex; font: inherit; font-size: 1rem; gap: 8px; min-height: 44px; padding: 10px 16px; }
 .download-button:hover:not(:disabled) { background: var(--theme-text); border-color: var(--theme-orange); }
@@ -168,19 +168,20 @@ const prayer = prayerSection?.replace(/^Prayer\s*\r?\n/i, '').trim();
 .download-button:disabled { cursor: wait; opacity: .65; }
 .download-button svg { fill: none; height: 18px; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.75; width: 18px; }
 .download-status { color: var(--theme-muted); font-size: .95rem; margin: 0; }
-.prayer-banner { --prayer-overlay-start: rgba(0, 0, 0, .8); --prayer-overlay-end: rgba(0, 0, 0, .65); aspect-ratio: 1; background: var(--theme-blue); display: grid; isolation: isolate; margin: 0; overflow: hidden; place-items: center; position: relative; }
+.prayer-banner { --prayer-overlay-start: rgba(0, 0, 0, .8); --prayer-overlay-end: rgba(0, 0, 0, .65); aspect-ratio: 1; background: var(--theme-blue); container-type: inline-size; display: grid; isolation: isolate; margin: 0; overflow: hidden; place-items: center; position: relative; }
 .prayer-banner::after { background: linear-gradient(135deg, var(--prayer-overlay-start), var(--prayer-overlay-end)); content: ''; inset: 0; position: absolute; z-index: -1; }
-.prayer-banner .cover { aspect-ratio: 1; height: 100%; inset: 0; margin: 0; position: absolute; width: 100%; z-index: -2; }
-.prayer-caption { color: #fff8f0; padding: clamp(20px, 4vw, 40px); padding-bottom: 64px; text-align: center; width: 100%; }
-.prayer-caption :global(.prayer-logo) { color: var(--theme-orange); display: block; height: clamp(32px, 6vw, 48px); left: 16px; position: absolute; top: 16px; width: clamp(32px, 6vw, 48px); }
-.prayer-label { color: var(--theme-orange); display: block; font-size: clamp(1.4rem, 3.4vw, 2.2rem); letter-spacing: .04em; margin-bottom: 16px; }
-.prayer-caption p { font-size: clamp(1.3rem, 3.2vw, 2.1rem); line-height: 1.4; margin: 0; text-wrap: pretty; white-space: pre-line; }
-.prayer-domain { bottom: 20px; color: var(--theme-cream); font-size: clamp(1.15rem, 2.5vw, 1.5rem); left: 20px; line-height: 1.4; position: absolute; right: 20px; text-align: center; }
+.prayer-banner .cover { aspect-ratio: 1; height: 100%; inset: 0; filter: blur(1.2px); margin: 0; position: absolute; transform: scale(1.02); width: 100%; z-index: -2; }
+.prayer-caption { color: #fff8f0; padding: 9% 9% 22%; text-align: center; width: 100%; }
+.prayer-caption :global(.prayer-logo) { color: var(--theme-orange); display: block; height: 8cqi; margin: 0 auto 3cqi; width: 8cqi; }
+.prayer-label { color: var(--theme-orange); display: block; font-size: clamp(1rem, 4.5cqi, 1.6rem); letter-spacing: .04em; margin-bottom: 1cqi; }
+.prayer-reference { color: var(--theme-cream); display: block; font-size: clamp(.85rem, 3.4cqi, 1.15rem); margin-bottom: 4cqi; }
+.prayer-caption p { font-size: clamp(1rem, 5.2cqi, 1.85rem); line-height: 1.4; margin: 0; text-align: left; white-space: pre-line; }
+.prayer-domain { bottom: 5%; color: var(--theme-cream); font-size: clamp(1rem, 4.2cqi, 1.4rem); left: 9%; line-height: 1.4; position: absolute; right: 9%; text-align: center; }
+.prayer-domain::before { background: var(--theme-orange); content: ''; display: block; height: 1px; margin: 0 auto 2.5cqi; width: 10cqi; }
 .cover.devotion-thumbnail { aspect-ratio: 2 / 1; }
 .devotion-action { align-items: center; background: transparent; border: 1px solid var(--theme-blue); border-radius: 999px; color: var(--theme-heading); display: inline-flex; font: inherit; font-size: 1.15rem; justify-content: center; min-height: 44px; padding: 10px 21px; text-decoration: none; }
 .devotion-action:hover:not(:disabled) { background: var(--theme-orange); }
 .devotion-action:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 3px; }
 .devotion-action:disabled { cursor: not-allowed; opacity: .45; }
 .devotion { margin: 0 auto; max-width: 820px; }.back-link { color: var(--theme-muted); display: inline-block; font-size: 1rem; margin-bottom: 60px; text-decoration: none; }.back-link:hover { color: var(--theme-link); }.devotion-header { max-width: 680px; }.devotion-header h1 { color: var(--theme-heading); font-size: clamp(2rem, 4.5vw, 3.25rem); letter-spacing: -.03em; line-height: .98; margin: 0 0 20px; min-width: 0; }.lede { color: var(--theme-muted); font-size: 1.25rem; line-height: 1.55; margin: 0; }.cover { aspect-ratio: 16 / 9; border-radius: 5px; display: block; height: auto; margin-bottom: 24px; object-fit: cover; width: 100%; }.prose { color: var(--theme-text); display: flow-root; font-size: 1.35rem; line-height: 1.65; margin-top: 36px; max-width: 650px; }.prose :global(p) { margin: 0 0 1.4em; }.prose :global(h3) { color: var(--theme-heading); font-size: 2.1rem; margin: 2.4em 0 .6em; }.prose :global(blockquote) { border-left: 3px solid var(--theme-accent); color: var(--theme-heading); font-size: 1.55rem; font-style: italic; line-height: 1.45; margin: 2em 0; padding-left: 25px; }.share-area { align-items: center; border-top: 1px solid var(--theme-border); display: flex; gap: 18px; margin-top: 56px; padding-top: 25px; }.share-button { align-items: center; background: transparent; border: 1px solid var(--theme-border); border-radius: 999px; color: var(--theme-heading); cursor: pointer; display: inline-flex; font: inherit; font-size: 1.15rem; gap: 10px; min-height: 44px; padding: 10px 21px; }.share-button:hover { background: var(--theme-cream); }.share-button:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 3px; }.share-button svg { fill: none; height: 18px; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.75; width: 18px; }.share-status { color: var(--theme-muted); font-size: 1rem; margin: 0; } @media (max-width: 600px) { .back-link { margin-bottom: 42px; }.cover { margin-bottom: 20px; }.prose { font-size: 1.2rem; margin-top: 28px; }.share-area { align-items: flex-start; flex-direction: column; gap: 8px; } }
-
 </style>

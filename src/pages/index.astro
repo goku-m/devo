@@ -25,7 +25,7 @@ const calendarDays = [...Array.from({ length: firstDay }, () => null), ...days];
 const weeks = Array.from({ length: Math.ceil(calendarDays.length / 7) }, (_, index) => calendarDays.slice(index * 7, index * 7 + 7));
 ---
 
-<BaseLayout title="Devotion Calendar" description="Browse daily devotions by date." bodyClass="homepage">
+<BaseLayout title="Knowing The Holy Spirit" description="Browse daily devotions by date." bodyClass="homepage">
 	<header slot="header" class="calendar-header">
 		<nav class="month-navigation" aria-label="Calendar month navigation"><button class="month-step" type="button" data-month-step="-1" aria-label="Previous month">‹</button><h2 class="month-title" data-calendar-heading>{monthName}</h2><button class="month-step" type="button" data-month-step="1" aria-label="Next month">›</button></nav>
 	</header>
@@ -64,7 +64,7 @@ const weeks = Array.from({ length: Math.ceil(calendarDays.length / 7) }, (_, ind
 
 <style is:global>
 body.homepage {
-	background-color: var(--theme-page);
+	background-color: var(--theme-cream);
 }
 .homepage-panel-area { background: var(--theme-cream); flex-shrink: 0; padding: 12px 0; width: 100%; }
 .homepage .homepage-panel { align-items: flex-start; background: var(--theme-blue); border: 2px solid var(--theme-orange); border-radius: 8px; box-shadow: 0 5px 12px rgba(var(--theme-shadow-rgb), .13); color: var(--theme-cream); display: flex; gap: 16px; justify-content: center; margin: 0 auto; max-width: 768px; padding: 16px 20px; width: calc(100% - 64px); }
