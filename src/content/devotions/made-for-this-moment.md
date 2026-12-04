@@ -1,26 +1,20 @@
 ---
-title: Made for This Moment
-description: You do not need tomorrow's strength for today's assignment.
-date: 2026-12-03
-reading: Esther 4:14
-scripture: "For if thou altogether holdest thy peace at this time, then shall there enlargement and deliverance arise to the Jews from another place; but thou and thy father's house shall be destroyed: and who knoweth whether thou art come to the kingdom for such a time as this?"
+title: Holy Spirit; Courage for Today
+description: The Holy Spirit gives us strength for the works ahead of us.
+date: 2026-12-04
+reading: Zechariah 4:6
+scripture: "Then he answered and spake unto me, saying, This is the word of the LORD unto Zerubbabel, saying, Not by might, nor by power, but by my spirit, saith the LORD of hosts."
 thumbnail: /images/devotions/tb1.jpg
 alt: A white dove in front of a radiant orange and blue mosaic
 featured: false
 ---
 
-The size of a calling can make us focus on everything we do not have: more time, more confidence, more experience, more certainty. But God often gives grace one moment at a time.
+God told Zerubbabel that His work would be done by the empowerment of the Holy Spirit, not by human strength alone. That word is a reminder to you, to know where to turn when a task feels too overwelming. You can always ask the Holy Spirit for help, instead of pretending we can carry everything by yourself.
 
-You have been given what you need for the faithful step in front of you. Courage does not mean feeling ready for every possibility. It means trusting God enough to begin.
-
-Look at today, not the entire staircase. The Lord is already present in the moment He has placed before you.
+The Holy Spirit will give you boldness to take a faithful step. He can help you begin a hard conversation, give you wisdom to complete difficult tasks, or even keep you going even when you are tired. You will still need to work and make wise choices, but you do not have to do it alone, the Holy Spirit is always there to guide and direct you.
 
 ## Reflection
-What opportunity has God placed before you today? Ask the Holy Spirit for courage to take the next faithful step.
-
-## Confession
-What opportunity has God placed before you today? Ask the Holy Spirit for courage to take the next faithful step.
-
+What life task feels too overwhelming for you right now? Have you asked the Holy Spirit for His help? He is willing to guide you through it..
 
 ## Prayer
-Father, help me walk faithfully in the opportunity before me. Give me courage for today and trust for tomorrow. Amen.
+Precious Holy Spirit, i ask for boldness, insight and wisdom for every work before me. Help me rely on You for guidance and direction, as I take my daily steps in life, in Jesus Name, Amen.

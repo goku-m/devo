@@ -90,8 +90,10 @@ const devotionData = Astro.props.devotions.map((devotion) => ({
 			const title = detail?.querySelector('[data-detail-title]');
 			const description = detail?.querySelector('[data-detail-description]');
 			const link = detail?.querySelector('[data-detail-link]');
+			const thumbnailLink = detail?.querySelector('[data-detail-thumbnail-link]');
+			const summaryLink = detail?.querySelector('[data-detail-summary-link]');
 			const thumbnail = detail?.querySelector('[data-detail-thumbnail]');
-			if (!detail || !title || !description || !link || !thumbnail) return;
+			if (!detail || !title || !description || !link || !thumbnailLink || !summaryLink || !thumbnail) return;
 			const isOpen = !detail.hidden && detail.dataset.activeKey === button.dataset.key;
 			closeDetails();
 			if (isOpen) { updateCalendarLayout(); return; }
@@ -99,7 +101,7 @@ const devotionData = Astro.props.devotions.map((devotion) => ({
 			description.textContent = button.dataset.description ?? '';
 			thumbnail.setAttribute('src', button.dataset.thumbnail ?? '');
 			thumbnail.setAttribute('alt', button.dataset.thumbnailAlt ?? '');
-			link.setAttribute('href', button.dataset.url ?? '#');
+			for (const destination of [link, thumbnailLink, summaryLink]) destination.setAttribute('href', button.dataset.url ?? '#');
 			detail.dataset.activeKey = button.dataset.key ?? '';
 			detail.classList.toggle('past', !button.classList.contains('today'));
 			button.classList.add('is-open');
@@ -138,11 +140,13 @@ const devotionData = Astro.props.devotions.map((devotion) => ({
 			weekElement.append(row);
 			const current = week.find((entry) => entry?.key === todayKey && entry.devotion);
 			const detail = document.createElement('div'); detail.className = 'week-detail'; detail.dataset.weekDetail = ''; detail.hidden = !current; detail.dataset.activeKey = current?.key ?? '';
-			const thumbnail = document.createElement('img'); thumbnail.className = 'week-detail-thumbnail'; thumbnail.dataset.detailThumbnail = ''; thumbnail.src = current?.devotion.thumbnail ?? ''; thumbnail.alt = current?.devotion.alt ?? '';
+			const thumbnailLink = document.createElement('a'); thumbnailLink.className = 'week-detail-thumbnail-link'; thumbnailLink.dataset.detailThumbnailLink = ''; thumbnailLink.href = current ? `/devotions/${current.devotion.id}` : '#';
+			const thumbnail = document.createElement('img'); thumbnail.className = 'week-detail-thumbnail'; thumbnail.dataset.detailThumbnail = ''; thumbnail.src = current?.devotion.thumbnail ?? ''; thumbnail.alt = current?.devotion.alt ?? ''; thumbnailLink.append(thumbnail);
 			const copy = document.createElement('div'); copy.className = 'week-detail-copy';
+			const summaryLink = document.createElement('a'); summaryLink.className = 'week-detail-summary-link'; summaryLink.dataset.detailSummaryLink = ''; summaryLink.href = current ? `/devotions/${current.devotion.id}` : '#';
 			const title = document.createElement('strong'); title.dataset.detailTitle = ''; title.textContent = current?.devotion.title ?? '';
 			const description = document.createElement('p'); description.dataset.detailDescription = ''; description.textContent = current?.devotion.description ?? '';
-			const link = document.createElement('a'); link.dataset.detailLink = ''; link.href = current ? `/devotions/${current.devotion.id}` : '#'; link.textContent = 'Read more'; copy.append(title, description, link); detail.append(thumbnail, copy); weekElement.append(detail); weeksContainer.append(weekElement);
+			const link = document.createElement('a'); link.dataset.detailLink = ''; link.href = current ? `/devotions/${current.devotion.id}` : '#'; link.textContent = 'Read more'; summaryLink.append(title, description); copy.append(summaryLink, link); detail.append(thumbnailLink, copy); weekElement.append(detail); weeksContainer.append(weekElement);
 		});
 		bindDayButtons();
 		updateCalendarLayout();

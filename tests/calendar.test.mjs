@@ -54,6 +54,13 @@ const checks = `
 	const heading = () => document.querySelector('[data-calendar-heading]').textContent;
 	const today = () => document.querySelector('.day.today')?.textContent;
 	const openDetail = () => document.querySelector('[data-week-detail]:not([hidden])');
+	const checkDetailLinks = (href) => {
+		const detail = openDetail();
+		check(detail?.querySelector('[data-detail-thumbnail-link] img[data-detail-thumbnail]'), 'Thumbnail is not linked');
+		check(detail?.querySelector('[data-detail-summary-link] [data-detail-title]') && detail?.querySelector('[data-detail-summary-link] [data-detail-description]'), 'Title or description is not linked');
+		check(detail?.querySelector('[data-detail-link]')?.textContent === 'Read more', 'Read more link is missing');
+		check([...detail.querySelectorAll('[data-detail-thumbnail-link], [data-detail-summary-link], [data-detail-link]')].every((link) => link.getAttribute('href') === href), 'Dropdown links point to different devotions');
+	};
 	const day = (number) => [...document.querySelectorAll('.day')].find((cell) => cell.textContent === String(number));
 	check(months.length === 13 && months[0] === '2026-12' && months.slice(1).every((month) => month.startsWith('2027-')), 'December 2026 and all twelve 2027 months must be available');
 	check(!months.includes('2026-11'), 'November 2026 must not be available');
@@ -65,13 +72,19 @@ const checks = `
 		check(day(1).dataset.key === '2026-12-01' && day(2).dataset.key === '2026-12-02', 'First two December devotions are missing');
 		check(day(3).tagName === 'SPAN' && day(3).classList.contains('future'), 'December test devotion unlocked early');
 		check(openDetail()?.querySelector('[data-detail-link]').getAttribute('href') === '/devotions/a-gentle-answer', 'December 2 has the wrong devotion');
+		checkDetailLinks('/devotions/a-gentle-answer');
 		day(1).click();
 		check(openDetail()?.querySelector('[data-detail-link]').getAttribute('href') === '/devotions/when-you-feel-small', 'December 1 has the wrong devotion');
+		checkDetailLinks('/devotions/when-you-feel-small');
 		check(document.querySelector('[data-month-step="-1"]').disabled, 'Testing month allows navigation to November');
 		check(!document.querySelector('[data-month-step="1"]').disabled, 'January 2027 is unreachable from December');
 		testClock.midnight('2026-12-03T00:00:00.050Z');
 		check(today() === '3' && day(3).tagName === 'BUTTON', 'Next testing day did not unlock');
-		check(openDetail()?.querySelector('[data-detail-link]').getAttribute('href') === '/devotions/made-for-this-moment', 'December 3 has the wrong devotion');
+		check(openDetail()?.querySelector('[data-detail-link]').getAttribute('href') === '/devotions/the-gift-of-rest', 'December 3 has the wrong devotion');
+		checkDetailLinks('/devotions/the-gift-of-rest');
+		testClock.midnight('2026-12-04T00:00:00.050Z');
+		check(today() === '4' && day(4).tagName === 'BUTTON', 'December 4 did not unlock');
+		checkDetailLinks('/devotions/made-for-this-moment');
 	} else if (scenario === 'prelaunch') {
 		check(heading() === 'December 2026', 'Dates before testing or invalid month did not default to December 2026');
 		check(!today() && !document.querySelector('[data-day-button]'), 'December test devotions unlocked before testing starts');

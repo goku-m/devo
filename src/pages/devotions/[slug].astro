@@ -60,7 +60,7 @@ const prayer = prayerSection?.replace(/^Prayer\s*\r?\n/i, '').trim();
 		<div class="share-area">
 			<div class="devotion-actions">
 			<button class="share-button" type="button" data-share-button>
-				<span data-share-label>Share</span>
+				<span data-share-label>Share the Word</span>
 				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
 					<circle cx="18" cy="5" r="3" />
 					<circle cx="6" cy="12" r="3" />
@@ -69,7 +69,6 @@ const prayer = prayerSection?.replace(/^Prayer\s*\r?\n/i, '').trim();
 				</svg>
 			</button>
 			<a class="devotion-action" href="/">Go Home</a>
-			<button class="devotion-action" type="button" disabled>Learn More</button>
 			</div>
 			<p class="share-status" data-share-status aria-live="polite"></p>
 		</div>
@@ -109,7 +108,7 @@ const prayer = prayerSection?.replace(/^Prayer\s*\r?\n/i, '').trim();
 		const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 		const canNativeShare = isMobile && typeof navigator.share === 'function';
 		const nativeShareUnavailable = isMobile && !canNativeShare;
-		const originalLabel = shareLabel?.textContent ?? 'Share';
+		const originalLabel = shareLabel?.textContent ?? 'Share the Word';
 
 		try {
 			if (canNativeShare) {

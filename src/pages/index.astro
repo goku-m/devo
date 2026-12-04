@@ -25,7 +25,7 @@ const calendarDays = [...Array.from({ length: firstDay }, () => null), ...days];
 const weeks = Array.from({ length: Math.ceil(calendarDays.length / 7) }, (_, index) => calendarDays.slice(index * 7, index * 7 + 7));
 ---
 
-<BaseLayout title="Knowing The Holy Spirit" description="Browse daily devotions by date." bodyClass="homepage">
+<BaseLayout title="Spirit Army" description="Browse daily devotions by date." bodyClass="homepage">
 	<header slot="header" class="calendar-header">
 		<nav class="month-navigation" aria-label="Calendar month navigation"><button class="month-step" type="button" data-month-step="-1" aria-label="Previous month">‹</button><h2 class="month-title" data-calendar-heading>{monthName}</h2><button class="month-step" type="button" data-month-step="1" aria-label="Next month">›</button></nav>
 	</header>
@@ -38,7 +38,7 @@ const weeks = Array.from({ length: Math.ceil(calendarDays.length / 7) }, (_, ind
 					<div class="day-row">
 						{week.map((entry) => entry ? entry.devotion && entry.key <= todayKey ? <button class:list={["day", "has-devotion", entry.key === todayKey && 'today', entry.key === todayKey && 'is-open']} type="button" data-day-button data-key={entry.key} data-title={entry.devotion.data.title} data-description={entry.devotion.data.description} data-thumbnail={entry.devotion.data.thumbnail} data-thumbnail-alt={entry.devotion.data.alt} data-url={`/devotions/${entry.devotion.id}`} aria-label={`${monthName} ${entry.day}: ${entry.devotion.data.title}`}><span>{entry.day}</span></button> : <span class:list={["day", entry.key === todayKey && 'today', entry.devotion && 'future']} aria-label={entry.devotion ? `${monthName} ${entry.day}: Not yet available` : undefined}><span>{entry.day}</span></span> : <span class="blank" aria-hidden="true"></span>)}
 					</div>
-					{(() => { const current = week.find((entry) => entry?.key === todayKey && entry.devotion); return <div class="week-detail" data-week-detail hidden={!current} data-active-key={current?.key}><img class="week-detail-thumbnail" data-detail-thumbnail src={current?.devotion?.data.thumbnail ?? ''} alt={current?.devotion?.data.alt ?? ''} /><div class="week-detail-copy"><strong data-detail-title>{current?.devotion?.data.title}</strong><p data-detail-description>{current?.devotion?.data.description}</p><a data-detail-link href={current ? `/devotions/${current.devotion.id}` : '#'}>Read more</a></div></div>; })()}
+					{(() => { const current = week.find((entry) => entry?.key === todayKey && entry.devotion); const url = current ? `/devotions/${current.devotion.id}` : '#'; return <div class="week-detail" data-week-detail hidden={!current} data-active-key={current?.key}><a class="week-detail-thumbnail-link" data-detail-thumbnail-link href={url}><img class="week-detail-thumbnail" data-detail-thumbnail src={current?.devotion?.data.thumbnail ?? ''} alt={current?.devotion?.data.alt ?? ''} /></a><div class="week-detail-copy"><a class="week-detail-summary-link" data-detail-summary-link href={url}><strong data-detail-title>{current?.devotion?.data.title}</strong><p data-detail-description>{current?.devotion?.data.description}</p></a><a data-detail-link href={url}>Read more</a></div></div>; })()}
 				</div>)}
 			</div>
 		</div>
@@ -49,11 +49,11 @@ const weeks = Array.from({ length: Math.ceil(calendarDays.length / 7) }, (_, ind
 			<DoveMark class="identity-dove" />
 			<div class="identity-copy">
 				<h2>Spirit Army</h2>
-				<p>Knowing the Holy Spirit Daily.</p>
+				<p>Daily Walk with the Holy Spirit</p>
 				<ul class="identity-features">
 					<li>Daily Word about the Holy Spirit</li>
-					<li>Daily Life Reflections</li>
-					<li>Spirit Led Prayers</li>
+					<li>Daily Reflections</li>
+					<li>Spirit Filled Prayers</li>
 				</ul>
 			</div>
 		</section>
@@ -93,8 +93,11 @@ body.homepage {
 .week-detail.past strong, .week-detail.past p, .week-detail.past a, .week-detail.past a:hover { color: var(--theme-today-text); }
 .week-detail a { text-decoration: underline; text-underline-offset: 3px; }
 .week-detail { align-items: stretch; flex-direction: row; gap: 18px; }
-.week-detail-thumbnail { aspect-ratio: 1; border-radius: 5px; flex: 0 0 104px; height: 104px; object-fit: cover; }
+.week-detail-thumbnail-link { border-radius: 5px; display: block; flex: 0 0 104px; height: 104px; overflow: hidden; }
+.week-detail-thumbnail { aspect-ratio: 1; display: block; height: 100%; object-fit: cover; width: 100%; }
 .week-detail-copy { align-self: center; display: flex; flex: 1; flex-direction: column; gap: 7px; min-width: 0; }
+.week-detail a.week-detail-summary-link { display: flex; flex-direction: column; gap: inherit; text-decoration: none; white-space: normal; }
+.week-detail a:focus-visible { border-radius: 3px; outline: 2px solid var(--theme-orange); outline-offset: 2px; }
 .week-detail strong { font-synthesis: weight; font-weight: 700; }
 .weekdays { font-size: 1.1rem; font-synthesis: weight; font-weight: 700; }
 .week-detail a, .week-detail a:active, .week-detail a:focus { background: transparent !important; -webkit-tap-highlight-color: transparent !important; }
@@ -111,7 +114,7 @@ body.homepage {
 	.homepage main { flex: 0 0 auto; padding-top: 28px; padding-bottom: 12px; }
 	.homepage footer { margin-top: auto; }
 }
-@media (max-width: 600px) { .week-detail { flex-direction: row; gap: 12px; padding: 14px; }.week-detail-thumbnail { flex-basis: 84px; height: 84px; }.week-detail-copy { gap: 5px; } }
+@media (max-width: 600px) { .week-detail { flex-direction: row; gap: 12px; padding: 14px; }.week-detail-thumbnail-link { flex-basis: 84px; height: 84px; }.week-detail-copy { gap: 5px; } }
 @media (max-width: 600px) {
 	.month-navigation { gap: 8px; }
 	.homepage-panel-area { max-height: 38dvh; overflow-y: auto; overscroll-behavior-y: contain; }
@@ -122,7 +125,7 @@ body.homepage {
 	.homepage footer { position: static; }
 	.homepage .day, .homepage .blank { aspect-ratio: auto; height: var(--calendar-day-height, 45px); min-height: 32px; }
 	.homepage .week-detail { gap: 10px; min-height: 0; padding: 10px; }
-	.homepage .week-detail-thumbnail { flex-basis: clamp(56px, 10dvh, 84px); height: clamp(56px, 10dvh, 84px); }
+	.homepage .week-detail-thumbnail-link { flex-basis: clamp(56px, 10dvh, 84px); height: clamp(56px, 10dvh, 84px); }
 	.homepage .week-detail-copy { gap: 4px; }
 	.homepage .week-detail strong, .homepage .week-detail p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
 	.homepage .week-detail strong { line-height: 1.25; }
