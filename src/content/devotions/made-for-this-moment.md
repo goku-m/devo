@@ -11,7 +11,7 @@ featured: false
 
 God told Zerubbabel that His work would be done by the empowerment of the Holy Spirit, not by human strength alone. That word is a reminder to you, to know where to turn when a task feels too overwelming. You can always ask the Holy Spirit for help, instead of pretending you can carry everything by yourself.
 
-The Holy Spirit will give you boldness to take a faithful step. He can help you begin a hard conversation, give you wisdom to complete difficult tasks, or even keep you going even when you are tired. You will still need to work and make wise choices, but you do not have to do it alone, the Holy Spirit is always there to guide and direct you.
+The Holy Spirit will give you boldness to take a faithful step. He can help you begin a hard conversation, give you wisdom to complete difficult tasks, or even keep you going when you are tired. You will still need to work and make wise choices, but you do not have to do it alone, the Holy Spirit is always there to guide and direct you.
 
 ## Reflection
 What life task feels too overwhelming for you right now? Have you asked the Holy Spirit for His help? He is willing to guide you through it.
