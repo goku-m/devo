@@ -1,6 +1,6 @@
 ---
-title: Holy Spirit; Courage for Today
-description: The Holy Spirit gives us strength for the works ahead of us.
+title: Holy Spirit; Boldness for Today
+description: The Holy Spirit gives you strength for the works ahead of you.
 date: 2026-12-04
 reading: Zechariah 4:6
 scripture: "Then he answered and spake unto me, saying, This is the word of the LORD unto Zerubbabel, saying, Not by might, nor by power, but by my spirit, saith the LORD of hosts."
