@@ -1,6 +1,6 @@
 ---
 title: Holy Spirit; Strength Over Fear
-description: The Holy Spirit helps us overcome fear by power, love and a sound mind.
+description: The Holy Spirit is our victory over every fear.
 date: 2026-12-5
 reading: 2 Timothy 1:7
 scripture: "For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind."
