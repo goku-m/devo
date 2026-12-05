@@ -19,4 +19,4 @@ What fear in your mind and soul has been shaping your choices lately? Ask the Ho
 
 ## Prayer
 
-Holy Spirit, please keep me steady when fear attacks my mind and soul, and fill me with power, love, and sound mind for a victorious daily life, in Jesus name. Amen.
+Holy Spirit, please keep me steady whenever fear attacks, fill me with your power, cover me with your love, and give me a sound mind for a victorious daily life, in Jesus name. Amen.
