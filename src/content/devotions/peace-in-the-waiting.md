@@ -4,8 +4,8 @@ description: The Spirit gives peace while we wait for answers.
 date: 2026-12-06
 reading: Romans 14:17
 scripture: "For the kingdom of God is not meat and drink; but righteousness, and peace, and joy in the Holy Ghost."
-thumbnail: /images/devotions/tb2.jpg
-alt: A white dove surrounded by swirling orange, yellow, and blue shapes
+thumbnail: /images/devotions/tb6.jpg
+alt: A white dove flying through warm light with its wings spread wide
 featured: true
 ---
 

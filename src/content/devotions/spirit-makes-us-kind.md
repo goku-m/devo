@@ -4,8 +4,8 @@ description: Kindness gives God's care a place in our daily conversations.
 date: 2026-12-11
 reading: Ephesians 4:32
 scripture: "And be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ's sake hath forgiven you."
-thumbnail: /images/devotions/tb2.jpg
-alt: A white dove surrounded by swirling orange, yellow, and blue shapes
+thumbnail: /images/devotions/tb11.jpg
+alt: A shepherd walking with sheep through a misty mountain landscape
 featured: false
 ---
 

@@ -4,8 +4,8 @@ description: We can come to God even when we do not have the words.
 date: 2026-12-09
 reading: Romans 8:26
 scripture: "Likewise the Spirit also helpeth our infirmities: for we know not what we should pray for as we ought: but the Spirit itself maketh intercession for us with groanings which cannot be uttered."
-thumbnail: /images/devotions/tb5.jpg
-alt: A white dove with spread wings surrounded by colorful rays of light
+thumbnail: /images/devotions/tb9.jpg
+alt: Three crosses on a hill seen through the opening of a cave
 featured: false
 ---
 

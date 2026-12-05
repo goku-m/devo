@@ -4,8 +4,8 @@ description: The Spirit gives us strength to speak and live for Jesus.
 date: 2026-12-12
 reading: Acts 1:8
 scripture: "But ye shall receive power, after that the Holy Ghost is come upon you: and ye shall be witnesses unto me both in Jerusalem, and in all Judaea, and in Samaria, and unto the uttermost part of the earth."
-thumbnail: /images/devotions/tb3.jpg
-alt: A white dove with spread wings amidst golden brushstrokes
+thumbnail: /images/devotions/tb12.jpg
+alt: People gathered below a glowing cross on a hill with birds overhead
 featured: false
 ---
 

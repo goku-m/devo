@@ -4,8 +4,8 @@ description: A life with the Spirit is lived one choice at a time.
 date: 2026-12-15
 reading: Galatians 5:25
 scripture: "If we live in the Spirit, let us also walk in the Spirit."
-thumbnail: /images/devotions/tb1.jpg
-alt: A white dove in front of a radiant orange and blue mosaic
+thumbnail: /images/devotions/tb15.jpg
+alt: A white dove flying against glowing orange and blue brushstrokes
 featured: false
 ---
 

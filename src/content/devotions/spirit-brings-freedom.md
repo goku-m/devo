@@ -4,8 +4,8 @@ description: God's Spirit helps us leave old habits and follow Jesus.
 date: 2026-12-14
 reading: 2 Corinthians 3:17
 scripture: "Now the Lord is that Spirit: and where the Spirit of the Lord is, there is liberty."
-thumbnail: /images/devotions/tb5.jpg
-alt: A white dove with spread wings surrounded by colorful rays of light
+thumbnail: /images/devotions/tb14.jpg
+alt: People gathered beneath a white dove and flames of fire
 featured: false
 ---
 

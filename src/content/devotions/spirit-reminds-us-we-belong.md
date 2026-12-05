@@ -4,8 +4,8 @@ description: The Spirit reminds us that we are God's children.
 date: 2026-12-13
 reading: Romans 8:16
 scripture: "The Spirit itself beareth witness with our spirit, that we are the children of God:"
-thumbnail: /images/devotions/tb4.jpg
-alt: A white dove silhouette against flowing orange and golden flames
+thumbnail: /images/devotions/tb13.jpg
+alt: A glowing dove above an open Bible
 featured: false
 ---
 

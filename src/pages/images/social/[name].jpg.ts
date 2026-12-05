@@ -45,7 +45,7 @@ function cardOverlay(title: string, date?: Date): Buffer {
 export const getStaticPaths = (async () => {
 	const devotions = await getCollection('devotions');
 	return [
-		{ params: { name: 'home' }, props: { image: '/images/devotions/tb5.jpg', title: 'Knowing The Holy Spirit' } },
+		{ params: { name: 'home' }, props: { image: '/images/devotions/tb.jpg', title: 'Knowing The Holy Spirit' } },
 		...devotions.map((devotion) => ({
 			params: { name: devotion.id },
 			props: { image: devotion.data.thumbnail, title: devotion.data.title, date: devotion.data.date },

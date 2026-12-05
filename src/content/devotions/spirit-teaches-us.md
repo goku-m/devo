@@ -4,8 +4,8 @@ description: The Spirit helps us remember and live by the words of Jesus.
 date: 2026-12-07
 reading: John 14:26
 scripture: "But the Comforter, which is the Holy Ghost, whom the Father will send in my name, he shall teach you all things, and bring all things to your remembrance, whatsoever I have said unto you."
-thumbnail: /images/devotions/tb3.jpg
-alt: A white dove with spread wings amidst golden brushstrokes
+thumbnail: /images/devotions/tb7.jpg
+alt: A white cross among flowing red, yellow, green, and blue shapes
 featured: false
 ---
 
