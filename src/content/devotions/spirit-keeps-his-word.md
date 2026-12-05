@@ -1,7 +1,7 @@
 ---
 title: Holy Spirit; God Keeps His Word
 description: The Spirit helped Simeon hold on to God's promise.
-date: 2026-12-27
+date: 2026-12-05
 reading: Luke 2:26
 scripture: "And it was revealed unto him by the Holy Ghost, that he should not see death, before he had seen the Lord's Christ."
 thumbnail: /images/devotions/tb3.jpg

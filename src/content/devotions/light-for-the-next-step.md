@@ -1,7 +1,7 @@
 ---
 title: Holy Spirit; Light for the Next Step
 description: The Spirit helps us understand God's word and follow it today.
-date: 2026-12-05
+date: 2027-12-05
 reading: Psalm 119:105
 scripture: "Thy word is a lamp unto my feet, and a light unto my path."
 thumbnail: /images/devotions/tb4.jpg
