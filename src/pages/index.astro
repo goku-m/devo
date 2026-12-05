@@ -42,17 +42,17 @@ const weeks = Array.from({ length: Math.ceil(calendarDays.length / 7) }, (_, ind
 				</div>)}
 			</div>
 		</div>
+		<div class="homepage-panel-area">
+			<section class="homepage-panel" aria-label="Spirit Army">
+				<DoveMark class="identity-dove" />
+				<div class="identity-copy">
+					<h2>Spirit Army</h2>
+					<p>Daily Walk with the Holy Spirit</p>
+				</div>
+			</section>
+		</div>
 	</section>
 	<DevotionCalendarScript devotions={devotions} />
-	<div slot="before-footer" class="homepage-panel-area">
-		<section class="homepage-panel" aria-label="Spirit Army">
-			<DoveMark class="identity-dove" />
-			<div class="identity-copy">
-				<h2>Spirit Army</h2>
-				<p>Daily Walk with the Holy Spirit</p>
-			</div>
-		</section>
-	</div>
 </BaseLayout>
 
 
@@ -60,8 +60,8 @@ const weeks = Array.from({ length: Math.ceil(calendarDays.length / 7) }, (_, ind
 body.homepage {
 	background-color: var(--theme-cream);
 }
-.homepage-panel-area { background: var(--theme-cream); flex-shrink: 0; padding: 12px 0; width: 100%; }
-.homepage .homepage-panel { align-items: flex-start; background: var(--theme-blue); border: 2px solid var(--theme-orange); border-radius: 8px; box-shadow: 0 5px 12px rgba(var(--theme-shadow-rgb), .13); color: var(--theme-cream); display: flex; gap: 16px; justify-content: center; margin: 0 auto; max-width: 768px; padding: 16px 20px; width: calc(100% - 64px); }
+.homepage-panel-area { padding-top: 12px; width: 100%; }
+.homepage .homepage-panel { align-items: flex-start; background: var(--theme-blue); border: 2px solid var(--theme-orange); border-radius: 8px; box-shadow: 0 5px 12px rgba(var(--theme-shadow-rgb), .13); color: var(--theme-cream); display: flex; gap: 16px; justify-content: center; margin: 0 auto; padding: 16px 20px; width: 100%; }
 .identity-dove { color: var(--theme-orange); flex: 0 0 52px; height: 52px; }
 .identity-copy { min-width: 0; }
 .identity-copy h2 { font-size: 2rem; line-height: 1.1; margin: 0 0 5px; }
@@ -110,7 +110,6 @@ body.homepage {
 @media (max-width: 600px) { .week-detail { flex-direction: row; gap: 12px; padding: 14px; }.week-detail-thumbnail-link { flex-basis: 84px; height: 84px; }.week-detail-copy { gap: 5px; } }
 @media (max-width: 600px) {
 	.month-navigation { gap: 8px; }
-	.homepage-panel-area { max-height: 38dvh; overflow-y: auto; overscroll-behavior-y: contain; }
 	html:has(body.homepage) { background: var(--theme-header); height: 100%; overflow: hidden; }
 	body.homepage { height: 100dvh; inset: 0; min-height: 0; overflow: hidden; overscroll-behavior: none; position: fixed; width: 100%; }
 	.homepage main { background: var(--theme-surface); max-width: none; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; padding: 12px 20px; }
