@@ -1,7 +1,7 @@
 ---
 title: Holy Spirit; Peace While You Wait
 description: The Spirit gives peace while we wait for answers.
-date: 2026-12-06
+date: 2027-12-06
 reading: Romans 14:17
 scripture: "For the kingdom of God is not meat and drink; but righteousness, and peace, and joy in the Holy Ghost."
 thumbnail: /images/devotions/tb6.jpg
