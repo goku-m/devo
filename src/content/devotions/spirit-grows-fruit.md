@@ -1,7 +1,7 @@
 ---
 title: Holy Spirit; Grow Good Fruit
 description: The Spirit shapes love, joy, and peace in ordinary life.
-date: 2026-12-10
+date: 2026-12-20
 reading: Galatians 5:22
 scripture: "But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith,"
 thumbnail: /images/devotions/tb10.jpg
