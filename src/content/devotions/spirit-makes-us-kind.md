@@ -1,6 +1,6 @@
 ---
 title: Holy Spirit; Make Me Kind
-description: Kindness gives God's care a place in our daily conversations.
+description: The Holy Spirit helps us demonstrate the life of God by being kind to others.
 date: 2026-12-11
 reading: Ephesians 4:32
 scripture: "And be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ's sake hath forgiven you."
@@ -9,14 +9,14 @@ alt: A shepherd walking with sheep through a misty mountain landscape
 featured: false
 ---
 
-Kindness is more than a pleasant feeling. It can mean listening without interrupting, helping when no one notices, or giving someone room to try again. God has shown us mercy through Christ, and the Holy Spirit helps us pass that mercy on.
+Kindness is more than a pleasant feeling. It can mean putting others ahead of how we feel sometimes, extending help even when no one notices, or giving someone another chance after a mistake. God has shown us mercy through Christ, and the Holy Spirit helps us pass that mercy on to others.
 
-When you feel impatient, pause before you speak. Ask the Spirit to show you the person in front of you, not only the problem they caused. A kind response may be the help they need today.
+Whenever you feel impatient, pause before you speak. Ask the Holy Spirit to give you a kind response and He will.
 
 ## Reflection
 
-Who could use a little kindness from you today? Choose one clear action and do it.
+Who could use a little kindness from you today? Choose one person and extend that kindness to them.
 
 ## Prayer
 
-Holy Spirit, soften my heart. Help me forgive, listen well, and treat others with the kindness God has shown me. Amen.
+Precious Holy Spirit, soften my heart. Help me forgive, help me listen to others, and treat them with the kindness God has shown me in Christ. in Jesus name. Amen.
